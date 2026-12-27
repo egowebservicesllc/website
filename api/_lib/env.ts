@@ -41,6 +41,8 @@ export const ENV = {
   affiliatesReplyTo: e("AFFILIATES_REPLY_TO", "affiliates@egowebservices.com"),
   // Team copy of every lead and order (full details + AI draft). INTERNAL_NOTIFY_EMAIL is the old name.
   teamNotifyEmail: e("TEAM_NOTIFY_EMAIL", e("INTERNAL_NOTIFY_EMAIL", "info@egowebservices.com")),
+  // Who can open the partner admin dashboard (/affiliates/admin); comma-separated.
+  affiliateAdminEmails: e("AFFILIATE_ADMIN_EMAILS", e("TEAM_NOTIFY_EMAIL", e("INTERNAL_NOTIFY_EMAIL", "info@egowebservices.com"))),
   signatureName: e("SIGNATURE_NAME", "The EGO Web Services team"),
   calendlyUrl: e("CALENDLY_URL", "https://calendly.com/egowebservices/30min"),
   responseTime: e("RESPONSE_TIME", "1 business day"),
