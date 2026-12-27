@@ -90,12 +90,12 @@ export function Footer() {
             <h3 className="font-semibold text-foreground mb-4">Services</h3>
             <ul className="space-y-3">
               {[
-                { title: "Enterprise Hosting", path: "/services#enterprise-hosting" },
-                { title: "Web Development", path: "/services#web-development" },
-                { title: "Mobile Development", path: "/services#mobile-development" },
-                { title: "Branding & Design", path: "/services#branding-design" },
-                { title: "Digital Marketing", path: "/services#digital-marketing" },
-                { title: "Cloud Consulting", path: "/services#it-consulting" },
+                { title: "Enterprise Hosting", path: "/hosting" },
+                { title: "Web Development", path: "/web-development" },
+                { title: "Mobile Development", path: "/mobile-app-development" },
+                { title: "Branding & Design", path: "/branding-design" },
+                { title: "Digital Marketing", path: "/digital-marketing" },
+                { title: "Cloud Consulting", path: "/cloud-migration" },
               ].map((item, i) => (
                 <li key={i}>
                   <Link href={item.path}>

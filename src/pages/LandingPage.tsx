@@ -192,6 +192,35 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
           </div>
         </section>
 
+        {/* What you get at each stage */}
+        {page.stages && page.stages.length > 0 && (
+          <section className="py-20 bg-slate-50 border-t border-slate-200">
+            <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">What you get at each stage</h2>
+                {page.stagesNote && <p className="text-lg text-slate-600 max-w-2xl mx-auto">{page.stagesNote}</p>}
+              </div>
+              <ol className="relative border-l-2 border-primary/20 ml-4 md:ml-6 space-y-8">
+                {page.stages.map((s, i) => (
+                  <li key={s.title} className="relative pl-10 md:pl-12">
+                    <span className="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center ring-4 ring-slate-50" aria-hidden="true">{i + 1}</span>
+                    <div className="bg-white rounded-2xl border border-slate-200 p-6 grid md:grid-cols-[1.4fr_1fr] gap-4 md:items-center">
+                      <div>
+                        <h3 className="text-lg font-bold text-slate-900">{s.title}</h3>
+                        <p className="text-slate-600 mt-1 leading-relaxed">{s.desc}</p>
+                      </div>
+                      <p className="flex items-start gap-2 rounded-xl bg-primary/5 text-slate-800 text-sm font-medium p-3">
+                        <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                        <span><span className="sr-only">You get: </span>{s.get}</span>
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
         {/* Packages */}
         {packages.length > 0 && (
           <section className="py-20 bg-slate-50 border-y border-slate-200">
@@ -204,8 +233,9 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
                 {packages.map((pkg) => (
                   <div
                     key={pkg.name}
+                    id={`pkg-${pkg.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                     className={cn(
-                      "relative flex flex-col p-8 rounded-3xl bg-white",
+                      "relative flex flex-col p-8 rounded-3xl bg-white scroll-mt-28 target:ring-4 target:ring-primary/30",
                       pkg.recommended ? "border-2 border-primary shadow-xl" : "border border-slate-200 shadow-sm",
                     )}
                   >

@@ -37,9 +37,9 @@ export const SERVICE_MENU: ServiceCategory[] = [
     short: "Fast, secure and monitored 24/7",
     page: "/hosting",
     types: [
-      { anchor: "shared-hosting", label: "Shared Hosting", desc: "Affordable, managed hosting for small sites and blogs.", price: "From $9/mo", serviceId: "hosting", pkg: "Basic Hosting", page: "/hosting" },
-      { anchor: "vps-hosting", label: "VPS Hosting", desc: "Dedicated resources and root access for growing apps.", price: "From $45/mo", serviceId: "hosting", pkg: "Performance VPS", page: "/hosting" },
-      { anchor: "dedicated-servers", label: "Dedicated Servers", desc: "Private hardware for maximum performance and security.", price: "From $150/mo", serviceId: "hosting", pkg: "Dedicated Server", page: "/hosting" },
+      { anchor: "shared-hosting", label: "Shared Hosting", desc: "Affordable, managed hosting for small sites and blogs.", price: "From $9/mo", serviceId: "hosting", pkg: "Basic Hosting", page: "/hosting#pkg-basic-hosting" },
+      { anchor: "vps-hosting", label: "VPS Hosting", desc: "Dedicated resources and root access for growing apps.", price: "From $45/mo", serviceId: "hosting", pkg: "Performance VPS", page: "/hosting#pkg-performance-vps" },
+      { anchor: "dedicated-servers", label: "Dedicated Servers", desc: "Private hardware for maximum performance and security.", price: "From $150/mo", serviceId: "hosting", pkg: "Dedicated Server", page: "/hosting#pkg-dedicated-server" },
       { anchor: "cloud-hosting", label: "Cloud Hosting", desc: "Scalable hosting on Google Cloud, AWS or Azure.", price: "Custom quote", serviceId: "hosting", href: "/managed-cloud", page: "/managed-cloud" },
     ],
   },
@@ -59,8 +59,8 @@ export const SERVICE_MENU: ServiceCategory[] = [
     short: "Brands customers remember",
     page: "/branding-design",
     types: [
-      { anchor: "graphic-design", label: "Graphic Design", desc: "Logos, brand identity, UI design and marketing collateral.", price: "Logos from $950", serviceId: "branding", pkg: "Logo Design", page: "/branding-design" },
-      { anchor: "video-animation", label: "Video Animation", desc: "Explainer videos, logo animations and social motion graphics.", price: "Custom quote", serviceId: "branding", page: "/branding-design" },
+      { anchor: "graphic-design", label: "Graphic Design", desc: "Logos, brand identity, UI design and marketing collateral.", price: "Logos from $950", serviceId: "branding", pkg: "Logo Design", page: "/branding-design#pkg-logo-design" },
+      { anchor: "video-animation", label: "Video Animation", desc: "Explainer videos, logo animations and social motion graphics.", price: "Custom quote", serviceId: "branding", page: "/services#video-animation" },
     ],
   },
   {
@@ -69,9 +69,9 @@ export const SERVICE_MENU: ServiceCategory[] = [
     short: "Turn visitors into leads",
     page: "/digital-marketing",
     types: [
-      { anchor: "social-media-marketing", label: "Social Media", desc: "Content, community management and paid social.", price: "From $1,200/mo", serviceId: "marketing", pkg: "Social Starter", page: "/digital-marketing" },
-      { anchor: "seo", label: "SEO", desc: "Technical SEO, content and rankings that bring leads.", price: "In Growth from $3,500/mo", serviceId: "marketing", pkg: "Growth Marketing", page: "/digital-marketing" },
-      { anchor: "ppc-advertising", label: "PPC Advertising", desc: "Google, Meta and LinkedIn ads managed for ROI.", price: "In Growth from $3,500/mo", serviceId: "marketing", pkg: "Growth Marketing", page: "/digital-marketing" },
+      { anchor: "social-media-marketing", label: "Social Media", desc: "Content, community management and paid social.", price: "From $1,200/mo", serviceId: "marketing", pkg: "Social Starter", page: "/digital-marketing#pkg-social-starter" },
+      { anchor: "seo", label: "SEO", desc: "Technical SEO, content and rankings that bring leads.", price: "In Growth from $3,500/mo", serviceId: "marketing", pkg: "Growth Marketing", page: "/digital-marketing#pkg-growth-marketing" },
+      { anchor: "ppc-advertising", label: "PPC Advertising", desc: "Google, Meta and LinkedIn ads managed for ROI.", price: "In Growth from $3,500/mo", serviceId: "marketing", pkg: "Growth Marketing", page: "/digital-marketing#pkg-growth-marketing" },
     ],
   },
 ];
