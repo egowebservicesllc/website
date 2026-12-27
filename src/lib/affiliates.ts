@@ -141,6 +141,8 @@ export interface PartnerStats {
   approved: number;
   paidOut: number;
   potential: number;
+  /** Partners who signed up through this partner's link. */
+  recruited?: number;
 }
 
 /** Partner toolkit: PDFs, banners (served with the logo by /api/banner, turned into PNG in the browser) and videos. */
