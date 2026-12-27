@@ -75,7 +75,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
   {
     slug: "cloud-consulting",
     serviceId: "consulting",
-    metaTitle: "Cloud Consulting & Migration: Google Cloud, AWS, Azure",
+    metaTitle: "Cloud Consulting & Migration: GCP, AWS, Azure",
     metaDescription:
       "Google Cloud Partner. Senior engineers plan and run your migration to Google Cloud, AWS or Azure and cut cloud waste. Assessments from $2,000. Free consultation.",
     eyebrow: "Google Cloud Partner · Cloud Migration",

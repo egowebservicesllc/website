@@ -32,7 +32,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "google-cloud-migration-cost",
     title: "How much does a Google Cloud migration cost?",
-    metaTitle: "Google Cloud Migration Cost (2026 Guide)",
+    metaTitle: "Google Cloud Migration Cost (2027 Guide)",
     description:
       "What a Google Cloud migration really costs: the one-off project, monthly running costs, what drives the price, and how Google funding can lower it.",
     excerpt:

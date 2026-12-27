@@ -30,7 +30,6 @@ const socialLinks = [
 ];
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-slate-50 border-t border-border pt-16 pb-24 md:pb-8">
@@ -167,7 +166,7 @@ export function Footer() {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            &copy; {currentYear} EGO Web Services LLC. All rights reserved. Founded 2016.
+            &copy; {BUSINESS.copyrightYears} EGO Web Services LLC. All rights reserved.
             <span className="mx-2">·</span>
             <Link href="/privacy"><span className="hover:text-primary cursor-pointer transition-colors">Privacy</span></Link>
             <span className="mx-2">·</span>

@@ -123,6 +123,19 @@ export async function listTasksByTag(tag: string): Promise<CuTask[]> {
   return out;
 }
 
+/** Every task in the leads list (open and closed), up to `maxPages` pages of 100. */
+export async function listAllTasks(maxPages = 10): Promise<CuTask[]> {
+  if (!has.clickup()) return [];
+  const out: CuTask[] = [];
+  for (let page = 0; page < maxPages; page++) {
+    const q = new URLSearchParams({ include_closed: "true", subtasks: "false", order_by: "created", reverse: "true", include_markdown_description: "true", page: String(page) });
+    const res = await cu(`/list/${ENV.clickupListId}/task?${q}`);
+    out.push(...((res.tasks || []) as CuTask[]));
+    if (res.last_page !== false || !(res.tasks || []).length) break;
+  }
+  return out;
+}
+
 /** All tasks for a client (open and closed), newest first. */
 export async function listClientTasks(email: string): Promise<CuTask[]> {
   if (!has.clickup()) return [];

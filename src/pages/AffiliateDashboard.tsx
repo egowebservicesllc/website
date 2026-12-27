@@ -39,7 +39,7 @@ const DEMO: Me = {
     { id: "7", date: "2026-09-02", client: "K***** T*****", service: "Mobile App Development", pkg: "MVP App", value: 6000, recurring: false, commission: 600, status: "Lost" },
     { id: "8", date: "2026-08-20", client: "R**** H*****", service: "Cloud Consulting & Migration", pkg: "Cloud Readiness Assessment", value: 2000, recurring: false, commission: 200, status: "Paid out" },
   ],
-  stats: { leads: 8, paidClients: 5, level: "pro", pending: 1114.2, approved: 720, paidOut: 1292, potential: 225 },
+  stats: { leads: 8, paidClients: 5, level: "pro", pending: 1114.2, approved: 720, paidOut: 1292, potential: 225, recruited: 2 },
 };
 
 /* ---------------- Helpers ---------------- */
@@ -143,7 +143,7 @@ function Overview({ me, goLinks }: { me: Me; goLinks: () => void }) {
   return (
     <div className="grid gap-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat icon={Users} label="Referrals" value={String(stats.leads)} sub={`${stats.paidClients} paying in the last 12 months`} />
+        <Stat icon={Users} label="Sign-ups through your link" value={String(stats.leads + (stats.recruited || 0))} sub={`${stats.leads} client${stats.leads === 1 ? "" : "s"} · ${stats.recruited || 0} partner${stats.recruited === 1 ? "" : "s"} · ${stats.paidClients} paying`} />
         <Stat icon={BarChart3} label="In the pipeline" value={money(stats.potential)} sub="Leads and quotes, if they go ahead" />
         <Stat icon={Wallet} label="Pending commission" value={money(stats.pending)} sub={`Approved after ${REFUND_WINDOW_DAYS} days`} />
         <Stat icon={Check} label="Ready to pay out" value={money(stats.approved)} sub={`Paid out so far: ${money(stats.paidOut)}`} />

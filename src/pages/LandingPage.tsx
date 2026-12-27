@@ -353,7 +353,7 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
       <footer className="bg-slate-50 border-t border-border py-8 pb-24 md:pb-8">
         <div className="container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>
-            © {new Date().getFullYear()} {BUSINESS.legalName} · {BUSINESS.street}, {BUSINESS.city}, {BUSINESS.region} {BUSINESS.postalCode}
+            © {BUSINESS.copyrightYears} {BUSINESS.legalName} · {BUSINESS.street}, {BUSINESS.city}, {BUSINESS.region} {BUSINESS.postalCode}
           </p>
           <nav className="flex gap-4" aria-label="Legal">
             <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>

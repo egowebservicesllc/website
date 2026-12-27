@@ -11,7 +11,7 @@
 import crypto from "node:crypto";
 import { ENV } from "./env.js";
 import { signToken, verifyToken } from "./portal.js";
-import { listClientTasks, listTasksByTag, taskTitle, type CuTask } from "./clickup.js";
+import { addTag, emailFromTask, listAllTasks, listClientTasks, listTasksByTag, removeTag, taskTitle, taskUrl, type CuTask } from "./clickup.js";
 import { PACKAGE_SERVICES, serviceByLabel } from "../../src/lib/packages.js";
 import {
   REFUND_WINDOW_DAYS, commissionFor, levelFor, priceValue, ruleFor,
@@ -22,6 +22,10 @@ export const PARTNER_TAG = "affiliate-partner";
 export const APPLICATION_PACKAGE = "Affiliate application";
 export const partnerTag = (code: string) => `partner-${code}`;
 export const codeTag = (code: string) => `pcode-${code}`;
+/** On a partner's own application task: they signed up through another partner's link. */
+export const recruitedTag = (code: string) => `recruited-${code}`;
+const tagNames = (t: CuTask) => (t.tags || []).map((x) => x.name);
+const codeOf = (t: CuTask) => tagNames(t).find((n) => n.startsWith("pcode-"))?.slice(6);
 
 /** Short, readable and unique per email: "sarah-7f3a". */
 export function makePartnerCode(name: string, email: string) {
@@ -123,14 +127,15 @@ const isPaid = (t: CuTask) => {
   return tags.includes("paid") || tags.includes("commission-approved") || tags.includes("commission-paid") || /complete|deliver|done|won/.test((t.status?.status || "").toLowerCase());
 };
 
-export async function partnerReferrals(code: string): Promise<{ referrals: Referral[]; stats: PartnerStats }> {
-  const tasks = (await listTasksByTag(partnerTag(code)))
-    .filter((t) => !(t.tags || []).some((x) => x.name === PARTNER_TAG))
+/** Turns a partner's referral tasks into referrals (oldest-first input) and totals. */
+function buildReferrals(input: CuTask[], mask = true) {
+  const tasks = input
+    .filter((t) => !tagNames(t).includes(PARTNER_TAG))
     .sort((a, b) => Number(a.date_created || 0) - Number(b.date_created || 0));
 
   let paidSoFar = 0;
   const yearAgo = Date.now() - 365 * DAY;
-  const referrals: Referral[] = tasks.map((t) => {
+  const referrals: (Referral & { task: CuTask })[] = tasks.map((t) => {
     const deal = dealOf(t);
     const paid = isPaid(t);
     const status = statusOf(t, paid);
@@ -141,13 +146,14 @@ export async function partnerReferrals(code: string): Promise<{ referrals: Refer
     return {
       id: t.id,
       date: new Date(Number(t.date_created || Date.now())).toISOString(),
-      client: maskedClient(t.name),
+      client: mask ? maskedClient(t.name) : clientName(t.name),
       service: deal.serviceLabel,
       pkg: deal.pkgName,
       value: deal.value,
       recurring: deal.rule?.type === "recurring",
       commission,
       status,
+      task: t,
     };
   });
 
@@ -161,7 +167,146 @@ export async function partnerReferrals(code: string): Promise<{ referrals: Refer
     approved: sum("Approved"),
     paidOut: sum("Paid out"),
     potential: sum("Lead") + sum("Quoted"),
+    recruited: 0,
   };
   return { referrals: referrals.reverse(), stats };
 }
 
+export async function partnerReferrals(code: string): Promise<{ referrals: Referral[]; stats: PartnerStats }> {
+  const [tasks, recruits] = await Promise.all([listTasksByTag(partnerTag(code)), listTasksByTag(recruitedTag(code))]);
+  const { referrals, stats } = buildReferrals(tasks);
+  stats.recruited = recruits.filter((t) => tagNames(t).includes(PARTNER_TAG)).length;
+  return { referrals: referrals.map(({ task: _t, ...r }) => r), stats };
+}
+
+/* ---------------- Admin (owner) dashboard ---------------- */
+
+const ADMIN_COOKIE = "ego_affadmin";
+const ADMIN_DAYS = 7;
+
+export const adminEmails = () => ENV.affiliateAdminEmails.split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+export const isAdminEmail = (email: string) => adminEmails().includes(email.trim().toLowerCase());
+export const adminLoginToken = (email: string) => signToken(email, "alogin", 20 * 60);
+export const verifyAdminLogin = (token: string) => {
+  const e = verifyToken(token, "alogin");
+  return e && isAdminEmail(e) ? e : null;
+};
+export function adminSessionCookie(email: string) {
+  return `${ADMIN_COOKIE}=${signToken(email, "asession", ADMIN_DAYS * 86400)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${ADMIN_DAYS * 86400}`;
+}
+export const clearAdminCookie = () => `${ADMIN_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
+export function adminSessionEmail(request: Request): string | null {
+  const m = (request.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${ADMIN_COOKIE}=([^;]+)`));
+  const e = verifyToken(m?.[1], "asession");
+  return e && isAdminEmail(e) ? e : null;
+}
+
+/** "Partner application — Sarah Ahmed (Acme) (EGO-…)" → "Sarah Ahmed (Acme)". */
+function clientName(taskName: string) {
+  return (taskName.split(" — ")[1] || "Client").replace(/\s*\((?:EGO|SUP)-[^)]*\)\s*$/, "").trim();
+}
+
+export interface AdminPartner {
+  code: string;
+  name: string;
+  company: string | null;
+  email: string | null;
+  joined: string;
+  audience: string | null;
+  site: string | null;
+  recruitedBy: string | null;
+  stats: PartnerStats;
+  /** Every sign-up through the partner's link: referred clients plus partners they recruited. */
+  signups: number;
+  taskUrl: string | null;
+}
+
+export interface AdminReferral extends Referral {
+  partnerCode: string;
+  partnerName: string;
+  clientEmail: string | null;
+  taskUrl: string | null;
+  approved: boolean;
+  paidOut: boolean;
+}
+
+/** One read of the ClickUp list, grouped into partners, their sign-ups and commission. */
+export async function adminOverview() {
+  const tasks = await listAllTasks();
+  const partnerTasks = tasks
+    .filter((t) => tagNames(t).includes(PARTNER_TAG) && codeOf(t))
+    .sort((a, b) => Number(a.date_created || 0) - Number(b.date_created || 0));
+  const seen = new Set<string>();
+  const partners: AdminPartner[] = [];
+  const referrals: AdminReferral[] = [];
+
+  for (const pt of partnerTasks) {
+    const code = codeOf(pt)!;
+    if (seen.has(code)) continue; // applied twice: first application wins
+    seen.add(code);
+    const name = clientName(pt.name);
+    const own = tasks.filter((t) => tagNames(t).includes(partnerTag(code)));
+    const { referrals: refs, stats } = buildReferrals(own, false);
+    stats.recruited = partnerTasks.filter((t) => tagNames(t).includes(recruitedTag(code))).length;
+    const company = name.match(/\(([^)]+)\)\s*$/)?.[1] || null;
+    partners.push({
+      code,
+      name: name.replace(/\s*\([^)]*\)\s*$/, "").trim() || "Partner",
+      company,
+      email: emailFromTask(pt),
+      joined: new Date(Number(pt.date_created || Date.now())).toISOString(),
+      audience: field(pt, "Audience") || null,
+      site: field(pt, "Website / profile") || null,
+      recruitedBy: tagNames(pt).find((n) => n.startsWith("recruited-"))?.slice(10) || null,
+      stats,
+      signups: stats.leads + (stats.recruited || 0),
+      taskUrl: taskUrl(pt.id) || null,
+    });
+    for (const r of refs) {
+      const tn = tagNames(r.task);
+      referrals.push({
+        id: r.id, date: r.date, client: r.client, service: r.service, pkg: r.pkg, value: r.value, recurring: r.recurring,
+        commission: r.commission, status: r.status,
+        partnerCode: code,
+        partnerName: partners[partners.length - 1].name,
+        clientEmail: emailFromTask(r.task),
+        taskUrl: taskUrl(r.task.id) || null,
+        approved: tn.includes("commission-approved"),
+        paidOut: tn.includes("commission-paid"),
+      });
+    }
+  }
+
+  referrals.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const add = (k: keyof PartnerStats) => partners.reduce((a, p) => a + (Number(p.stats[k]) || 0), 0);
+  const monthAgo = Date.now() - 30 * DAY;
+  const totals = {
+    partners: partners.length,
+    newPartners30: partners.filter((p) => Date.parse(p.joined) > monthAgo).length,
+    signups: partners.reduce((a, p) => a + p.signups, 0),
+    referrals: referrals.length,
+    paidClients: add("paidClients"),
+    pending: add("pending"),
+    approved: add("approved"),
+    paidOut: add("paidOut"),
+    pipeline: add("potential"),
+  };
+  return { totals, partners: partners.reverse(), referrals };
+}
+
+/** Admin action on a referral task: approve commission early, mark it paid out, or undo both. */
+export async function setCommissionState(taskId: string, state: "approved" | "paid" | "reset") {
+  const tasks = await listAllTasks();
+  const t = tasks.find((x) => x.id === taskId);
+  if (!t || !tagNames(t).some((n) => n.startsWith("partner-"))) return false;
+  if (state === "approved") await addTag(taskId, "commission-approved");
+  if (state === "paid") {
+    await addTag(taskId, "commission-approved");
+    await addTag(taskId, "commission-paid");
+  }
+  if (state === "reset") {
+    await removeTag(taskId, "commission-paid");
+    await removeTag(taskId, "commission-approved");
+  }
+  return true;
+}
