@@ -41,35 +41,35 @@ const servicesList = [
     icon: Server,
     title: "Enterprise Hosting",
     description: "Secure, high-performance hosting infrastructure with 24/7 monitoring and guaranteed uptime for critical business applications.",
-    path: "/services#enterprise-hosting",
+    path: "/hosting",
     serviceId: "hosting"
   },
   {
     icon: Globe,
     title: "Web Development",
     description: "Custom web applications and responsive sites built with modern, scalable technologies that perform reliably under pressure.",
-    path: "/services#web-development",
+    path: "/web-development",
     serviceId: "web-dev"
   },
   {
     icon: Smartphone,
     title: "Mobile Development",
     description: "Native and cross-platform mobile applications designed for intuitive user experiences and rock-solid performance.",
-    path: "/services#mobile-development",
+    path: "/mobile-app-development",
     serviceId: "mobile"
   },
   {
     icon: PenTool,
     title: "Branding & Design",
     description: "Professional brand identity, UI/UX design, and design systems that communicate trust and clarity to your customers.",
-    path: "/services#branding-design",
+    path: "/branding-design",
     serviceId: "branding"
   },
   {
     icon: BarChart,
     title: "Digital Marketing",
     description: "Data-driven SEO, content, and campaign strategies focused on measurable ROI rather than vanity metrics.",
-    path: "/services#digital-marketing",
+    path: "/digital-marketing",
     serviceId: "marketing"
   }
 ];
