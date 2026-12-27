@@ -33,6 +33,9 @@ export interface LandingPageConfig {
   deliverStep?: string;
   /** Show the cloud-platform logos and the 24/7 stat. Default true; off for design and marketing. */
   techTrust?: boolean;
+  /** Optional "what you get at each stage" section. */
+  stages?: { title: string; desc: string; get: string }[];
+  stagesNote?: string;
 }
 
 const commonFaq: FaqItem[] = [
@@ -203,6 +206,14 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     ],
     image: "/images/hero-office.jpg",
     imageAlt: "EGO Web Services team collaborating on a project",
+    stagesNote: "A typical MVP app takes 8–12 weeks from design to App Store submission.",
+    stages: [
+      { title: "Discovery & scope", desc: "We turn your idea into a clear feature list, user flows and a platform recommendation: iOS, Android or both.", get: "A written scope, timeline and fixed quote" },
+      { title: "UI/UX design", desc: "We design the key screens and refine them with you before any code is written.", get: "Approved designs for your app's screens" },
+      { title: "Build", desc: "We build the app and its secure backend and cloud database, and keep you updated as features are completed.", get: "Your iOS and/or Android app and its backend" },
+      { title: "Testing & launch", desc: "We test on real devices, fix what we find and handle the App Store and Google Play submission.", get: "Your app published in the stores" },
+      { title: "Support & updates", desc: "After launch we stay on for fixes, updates and maintenance as your users and features grow.", get: "Ongoing maintenance from the team that built it" },
+    ],
   },
   {
     slug: "branding",
