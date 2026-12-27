@@ -27,6 +27,12 @@ export interface LandingPageConfig {
   faq: FaqItem[];
   image: string;
   imageAlt: string;
+  /** Who replies and takes the call, e.g. "a senior designer". Default: "a senior engineer". */
+  team?: string;
+  /** Step 3 of "How it works". Default: engineers build, launch and support it 24/7. */
+  deliverStep?: string;
+  /** Show the cloud-platform logos and the 24/7 stat. Default true; off for design and marketing. */
+  techTrust?: boolean;
 }
 
 const commonFaq: FaqItem[] = [
@@ -129,6 +135,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     faq: [
       { q: "Can you move my existing website?", a: "Yes. Tell us where it's hosted now and we'll include the migration in your quote." },
       { q: "What's the difference between the plans?", a: "Basic hosting suits small sites, Performance VPS gives you dedicated resources and root access, Dedicated Server gives you private hardware, and Custom Cloud covers multi-region and Kubernetes setups." },
+      { q: "Which control panel do I get?", a: "Basic Hosting comes with cPanel. Performance VPS and Dedicated Server plans come with your choice of cPanel/WHM or Plesk." },
+      { q: "Is business email included?", a: "Yes. Every hosting plan includes email accounts on your own domain, so you don't need a separate email provider." },
       ...commonFaq,
     ],
     image: "/images/server-room.jpg",
@@ -158,7 +166,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       { title: "Launch is not the end", desc: "We can host, maintain and support what we build, so your site stays fast and secure." },
     ],
     faq: [
-      { q: "How long does a website take?", a: "It depends on scope. Your proposal includes a clear timeline before any work starts." },
+      { q: "How long does a website take?", a: "A typical website takes 2–4 weeks and a web application 6–10 weeks. Your proposal confirms the exact timeline for your scope before any work starts." },
       { q: "Will I be able to update the site myself?", a: "Yes. We can build on a content management system so your team can edit pages without a developer." },
       ...commonFaq,
     ],
@@ -190,6 +198,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     ],
     faq: [
       { q: "Should I build native or cross-platform?", a: "Cross-platform gets you on iOS and Android faster and for less; native suits apps that need maximum performance or deep device features. We'll recommend what fits." },
+      { q: "How long does it take to build an app?", a: "A typical MVP app takes 8–12 weeks from design to App Store submission. Larger apps are planned in phases, and your proposal sets out the timeline before work starts." },
       ...commonFaq,
     ],
     image: "/images/hero-office.jpg",
@@ -208,19 +217,27 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       "Logo, visual identity and design systems that make your business look established and trustworthy, across your website, social and print.",
     bullets: [
       "Logo & brand identity design",
-      "Brand colours, typography & guidelines",
+      "Brand colors, typography & guidelines",
       "Website & UI design",
       "Social & marketing collateral",
     ],
     priceFrom: "Logo design from $950 · Complete brand from $2,800",
     benefits: [
       { title: "Concepts to choose from", desc: "Logo projects include multiple concepts, so you pick a direction rather than settle for one." },
-      { title: "Everything you need to use it", desc: "High-res files, colours and a typography guide so your brand stays consistent everywhere." },
+      { title: "Everything you need to use it", desc: "High-res files, colors and a typography guide so your brand stays consistent everywhere." },
       { title: "Design that ships", desc: "The same team can build your website and apps, so the brand carries through." },
     ],
-    faq: [...commonFaq],
+    faq: [
+      { q: "How long does a logo or brand identity take?", a: "A logo typically takes 1–2 weeks and a complete brand identity 3–4 weeks. Your proposal confirms the timeline before we start." },
+      { q: "What do I receive at the end?", a: "Logo projects include high-resolution files, your brand colors and a typography guide. The Complete Brand package adds a full design system, stationery kit, social media guide and brand story." },
+      { q: "Can you also design or build my website?", a: "Yes. The same team builds websites and apps, so your new brand carries through to every page and screen." },
+      ...commonFaq,
+    ],
     image: "/images/consulting.jpg",
     imageAlt: "Designers reviewing brand work",
+    team: "a senior designer",
+    deliverStep: "Senior designers present your concepts, refine them with you and hand over every file.",
+    techTrust: false,
   },
   {
     slug: "digital-marketing",
@@ -237,17 +254,25 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       "SEO & technical SEO audits",
       "PPC & paid social management",
       "Content strategy & creation",
-      "Conversion optimisation & reporting",
+      "Conversion optimization & reporting",
     ],
-    priceFrom: "Plans from $1,200/mo · Growth marketing from $3,500/mo",
+    priceFrom: "Plans from $1,200/mo · Month-to-month, no long-term contract",
     benefits: [
-      { title: "Tracked to the lead", desc: "We set up conversion tracking first, so every dollar is tied to enquiries and sales." },
+      { title: "Tracked to the lead", desc: "We set up conversion tracking first, so every dollar is tied to inquiries and sales." },
       { title: "Technical by default", desc: "Site speed, tracking and landing pages are handled by engineers, not outsourced." },
       { title: "Clear monthly reporting", desc: "You see what was done, what it cost and what it produced." },
     ],
-    faq: [...commonFaq],
+    faq: [
+      { q: "Is ad spend included in the monthly fee?", a: "No. Your plan covers strategy, setup and management. Ad spend is paid directly to the ad platforms (such as Google or Meta) from your own account, so you always see and control it." },
+      { q: "Is there a long-term contract?", a: "No. Plans are month-to-month, so you stay because it's working, not because a contract says so." },
+      { q: "How do I know it's working?", a: "We set up conversion tracking before campaigns go live and send a clear monthly report showing what was done, what it cost and the leads and sales it produced." },
+      ...commonFaq,
+    ],
     image: "/images/consulting.jpg",
     imageAlt: "Marketing team reviewing campaign results",
+    team: "a senior marketing strategist",
+    deliverStep: "We set up tracking, launch your campaigns and report results every month.",
+    techTrust: false,
   },
 ];
 

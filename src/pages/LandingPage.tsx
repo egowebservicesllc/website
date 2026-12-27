@@ -29,6 +29,8 @@ const fadeInUp = {
 };
 const stagger = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } };
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 function scrollToQuote() {
   const el = document.getElementById("quote");
   if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: "smooth" });
@@ -135,7 +137,7 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
               >
                 <h2 className="text-2xl font-bold text-slate-900 mb-1">Get your free quote</h2>
                 <p className="text-slate-600 mb-6 text-sm">
-                  A senior engineer replies within {BUSINESS.responseTime}. No obligation.
+                  {cap(page.team || "a senior engineer")} replies within {BUSINESS.responseTime}. No obligation.
                 </p>
                 <MailerLiteContactForm defaultService={page.serviceId} />
               </div>
@@ -146,13 +148,15 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
         {/* Trust strip */}
         <section className="py-10 bg-white border-b border-slate-100">
           <div className="container mx-auto px-4 md:px-6">
-            <PlatformLogos className="mb-10" only={isGoogleLp ? "google" : undefined} />
+            {page.techTrust !== false && <PlatformLogos className="mb-10" only={isGoogleLp ? "google" : undefined} />}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 text-center max-w-5xl mx-auto md:divide-x divide-slate-100">
               {[
                 { v: <CountUp end={BUSINESS.projectsDelivered} suffix="+" />, l: "Projects delivered" },
                 { v: <CountUp end={BUSINESS.activeClients} suffix="+" />, l: "Active clients" },
                 { v: <CountUp end={new Date().getFullYear() - BUSINESS.foundingYear} suffix="+" duration={1.5} />, l: "Years in business" },
-                { v: <CountUp end={24} suffix="/7" duration={1.5} />, l: "Support & monitoring" },
+                page.techTrust !== false
+                  ? { v: <CountUp end={24} suffix="/7" duration={1.5} />, l: "Support & monitoring" }
+                  : { v: <CountUp end={1} suffix=" day" duration={1} />, l: "Quote turnaround" },
               ].map((s) => (
                 <div key={s.l} className="px-4">
                   <div className="text-3xl font-bold text-slate-900 mb-1">{s.v}</div>
@@ -258,7 +262,7 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
               {[
                 { icon: MessageSquareText, title: "Tell us what you need", desc: "Fill in the 2-minute form or book a 30-minute call." },
                 { icon: FileText, title: "Get a fixed, free quote", desc: `Within ${BUSINESS.responseTime}: scope, timeline and fixed pricing.` },
-                { icon: Rocket, title: "We deliver & support", desc: "Senior engineers build, launch and support it 24/7." },
+                { icon: Rocket, title: "We deliver & support", desc: page.deliverStep || "Senior engineers build, launch and support it 24/7." },
               ].map((step, i) => (
                 <li key={step.title} className="relative bg-slate-50 p-8 rounded-3xl border border-slate-100">
                   <span className="absolute top-6 right-8 text-5xl font-black text-slate-300 select-none" aria-hidden="true">0{i + 1}</span>
@@ -280,7 +284,7 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
           <div className="container mx-auto px-4 md:px-6 max-w-5xl">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Rather talk it through?</h2>
-              <p className="text-lg text-slate-600 max-w-2xl mx-auto">Pick a time for a free 30-minute call with a senior engineer.</p>
+              <p className="text-lg text-slate-600 max-w-2xl mx-auto">Pick a time for a free 30-minute call with {page.team || "a senior engineer"}.</p>
             </div>
             <CalendlyWidget />
           </div>

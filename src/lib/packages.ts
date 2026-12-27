@@ -44,9 +44,9 @@ export const PACKAGE_SERVICES: PackageService[] = [
     title: 'Enterprise Hosting',
     description: 'High-performance infrastructure including Shared, VPS, Dedicated, and Cloud solutions optimized for your business.',
     packages: [
-      { name: 'Basic Hosting', price: '$9', billing: '/mo', checkout: { mode: 'subscription', amountCents: 900, interval: 'month' }, features: ['Optimized for Small Sites', 'Free SSL & Backups', 'One-Click Installer', '10GB SSD Storage'] },
-      { name: 'Performance VPS', price: '$45', billing: '/mo', checkout: { mode: 'subscription', amountCents: 4500, interval: 'month' }, features: ['Dedicated Resources', 'Full Root Access', 'Scalable CPU/RAM', '50GB NVMe Storage'], recommended: true },
-      { name: 'Dedicated Server', price: '$150', billing: '/mo', checkout: { mode: 'subscription', amountCents: 15000, interval: 'month' }, features: ['Private Hardware', 'Maximum Security', 'Custom Configurable', '1Gbps Network'] },
+      { name: 'Basic Hosting', price: '$9', billing: '/mo', checkout: { mode: 'subscription', amountCents: 900, interval: 'month' }, features: ['cPanel Control Panel', 'Business Email Included', 'Free SSL & Backups', 'One-Click Installer', '10GB SSD Storage'] },
+      { name: 'Performance VPS', price: '$45', billing: '/mo', checkout: { mode: 'subscription', amountCents: 4500, interval: 'month' }, features: ['cPanel/WHM or Plesk', 'Business Email Included', 'Dedicated Resources', 'Full Root Access', 'Scalable CPU/RAM', '50GB NVMe Storage'], recommended: true },
+      { name: 'Dedicated Server', price: '$150', billing: '/mo', checkout: { mode: 'subscription', amountCents: 15000, interval: 'month' }, features: ['cPanel/WHM or Plesk', 'Business Email Included', 'Private Hardware', 'Maximum Security', 'Custom Configurable', '1Gbps Network'] },
       { name: 'Custom Cloud', price: 'Custom', billing: '', features: ['Google Cloud, AWS or Azure', 'Multi-region Clusters', 'Elastic Scaling', 'Managed Kubernetes'] }
     ]
   },
@@ -88,8 +88,8 @@ export const PACKAGE_SERVICES: PackageService[] = [
     title: 'Digital Marketing',
     description: 'Data-driven SEO, content, and campaign strategies focused on measurable ROI rather than vanity metrics.',
     packages: [
-      { name: 'Social Starter', price: '$1,200', billing: '/mo', features: ['3 Platforms', '12 Posts / Mo', 'Basic Community Mgmt', 'Monthly Report'] },
-      { name: 'Growth Marketing', price: '$3,500', billing: '/mo', features: ['Social + PPC Mgmt', 'Full SEO Audit', 'Content Creation', 'Keyword Optimization'], recommended: true },
+      { name: 'Social Starter', price: '$1,200', billing: '/mo', features: ['3 Platforms', '12 Posts per Month', 'Community Management', 'Monthly Report'] },
+      { name: 'Growth Marketing', price: '$3,500', billing: '/mo', features: ['Social & PPC Management', 'Full SEO Audit', 'Content Creation', 'Keyword Optimization'], recommended: true },
       { name: 'Comprehensive', price: '$7,000', billing: '/mo', features: ['All Channels', 'Video Marketing', 'Influencer Outreach', 'Daily Optimization'] },
       { name: 'Custom Strategy', price: 'Custom', billing: '', features: ['Bespoke Media Buying', 'Reputation Management', 'PR Integration', 'Strategic Growth'] }
     ]
