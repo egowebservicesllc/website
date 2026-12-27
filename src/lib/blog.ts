@@ -259,7 +259,7 @@ export const BLOG_POSTS: BlogPost[] = [
     cta: { text: "Pick a plan and order online in two minutes, or ask us which one fits your site.", label: "See hosting plans", href: "/pricing" },
     related: [
       { label: "Hosting plans and pricing", href: "/pricing" },
-      { label: "Services: hosting", href: "/services#shared-hosting" },
+      { label: "Services: hosting", href: "/hosting" },
       { label: "Managed cloud", href: "/managed-cloud" },
     ],
   },
