@@ -735,7 +735,7 @@ export default function Portal() {
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="container mx-auto px-4 md:px-6 max-w-5xl py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-          <p>© {new Date().getFullYear()} EGO Web Services LLC</p>
+          <p>© {BUSINESS.copyrightYears} EGO Web Services LLC</p>
           <p className="flex gap-4">
             <a href={`${site()}/support`} className="hover:text-primary">Support</a>
             <a href={`mailto:${BUSINESS.email}`} className="hover:text-primary">{BUSINESS.email}</a>
