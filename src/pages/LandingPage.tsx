@@ -233,8 +233,9 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
                 {packages.map((pkg) => (
                   <div
                     key={pkg.name}
+                    id={`pkg-${pkg.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                     className={cn(
-                      "relative flex flex-col p-8 rounded-3xl bg-white",
+                      "relative flex flex-col p-8 rounded-3xl bg-white scroll-mt-28 target:ring-4 target:ring-primary/30",
                       pkg.recommended ? "border-2 border-primary shadow-xl" : "border border-slate-200 shadow-sm",
                     )}
                   >
