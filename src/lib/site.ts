@@ -62,6 +62,8 @@ export const BUSINESS = {
   postalCode: "43220",
   country: "US",
   foundingYear: 2016,
+  // Shown in every copyright line (footer, landing pages, client portal).
+  copyrightYears: "2016–2027",
   // Track-record figures shown in the stat strips (Home, About, ad landing pages).
   projectsDelivered: 100,
   activeClients: 11,
@@ -358,6 +360,13 @@ PAGES["/affiliates/dashboard"] = {
   name: "Partner dashboard",
   title: "Partner Dashboard",
   description: "Your EGO partner dashboard: referral links, referrals, commission and payouts.",
+  noindex: true,
+};
+PAGES["/affiliates/admin"] = {
+  path: "/affiliates/admin",
+  name: "Partner admin",
+  title: "Partner Program Admin",
+  description: "EGO team dashboard for partners, sign-ups, referrals and commission.",
   noindex: true,
 };
 
