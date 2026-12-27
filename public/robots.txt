@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /affiliates/admin
+Disallow: /affiliates/dashboard
+Disallow: /portal
+Disallow: /checkout
 
 Sitemap: https://www.egowebservices.com/sitemap.xml
