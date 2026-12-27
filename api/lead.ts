@@ -27,7 +27,8 @@ import { findPackage, serviceByLabel } from "../src/lib/packages.js";
 import { detectService } from "../src/lib/detectService.js";
 import type { Lead } from "./_lib/types.js";
 import { sendFromAffiliates } from "./_lib/email.js";
-import { APPLICATION_PACKAGE, PARTNER_TAG, codeTag, findPartner, makePartnerCode, partnerLoginToken } from "./_lib/affiliate.js";
+import { APPLICATION_PACKAGE, PARTNER_TAG, codeTag, findPartner, makePartnerCode, partnerLoginToken, recruitedTag } from "./_lib/affiliate.js";
+import { partnerFromSource } from "./_lib/clickup.js";
 import { PARTNER_PDFS, partnerWelcomeEmail } from "./_lib/partnerEmails.js";
 
 const hits = new Map<string, number[]>();
@@ -249,7 +250,10 @@ async function partnerApplication(lead: Lead) {
   let task: { id: string; url: string } | null = existing ? { id: existing.task.id, url: taskUrl(existing.task.id) || "" } : null;
   if (!existing) {
     try {
-      task = await createLeadTask(lead, { tags: [PARTNER_TAG, codeTag(code)], title: "Partner application" });
+      // Signed up through another partner's link: count it for that partner.
+      const referrer = partnerFromSource(lead.source);
+      const tags = [PARTNER_TAG, codeTag(code), ...(referrer && referrer !== code ? [recruitedTag(referrer)] : [])];
+      task = await createLeadTask(lead, { tags, title: "Partner application" });
     } catch (err) {
       log("clickup_failed", { ref: lead.ref, error: String(err) });
     }
