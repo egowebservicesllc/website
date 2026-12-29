@@ -342,6 +342,12 @@ PAGES["/design-my-cloud"] = {
   title: "Design My Cloud: Free Cloud Architecture Planner",
   description: "Answer five questions and get a reference architecture, region and rough monthly budget on Google Cloud, AWS or Azure. Free, instant, no sign-up.",
 };
+PAGES["/cloud-health-check"] = {
+  path: "/cloud-health-check",
+  name: "Cloud health check",
+  title: "Free Cloud Health Check: Security, Cost & Reliability Score",
+  description: "Score your Google Cloud, AWS or Azure setup in 3 minutes across security, reliability, cost, operations, performance and data, and get a prioritised fix list. Free.",
+};
 PAGES["/cloud-bill-check"] = {
   path: "/cloud-bill-check",
   name: "Cloud bill check",

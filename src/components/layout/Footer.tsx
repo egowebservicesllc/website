@@ -139,6 +139,7 @@ export function Footer() {
                 { title: "Cloud blueprints", path: "/solutions" },
                 { title: "Design my cloud (free tool)", path: "/design-my-cloud" },
                 { title: "Cloud bill check (free tool)", path: "/cloud-bill-check" },
+                { title: "Cloud health check (free tool)", path: "/cloud-health-check" },
                 { title: "Free cloud cost review", path: "/free-cloud-cost-review" },
                 { title: "Free website check", path: "/free-website-check" },
                 { title: "Pricing", path: "/pricing" },
