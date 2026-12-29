@@ -19,6 +19,9 @@ import {
 } from "../../src/lib/affiliates.js";
 
 export const PARTNER_TAG = "affiliate-partner";
+/** Every partner application gets this tag; PARTNER_TAG is added when it's approved. */
+export const APPLICANT_TAG = "affiliate-applicant";
+export const DECLINED_TAG = "affiliate-declined";
 export const APPLICATION_PACKAGE = "Affiliate application";
 export const partnerTag = (code: string) => `partner-${code}`;
 export const codeTag = (code: string) => `pcode-${code}`;
@@ -39,6 +42,15 @@ export function makePartnerCode(name: string, email: string) {
 }
 
 export const partnerLink = (code: string, path = "/") => `${ENV.siteUrl}${path}${path.includes("?") ? "&" : "?"}ref=${code}`;
+
+/** The latest application for this email (pending, declined or approved), if any. */
+export async function findApplication(email: string): Promise<{ task: CuTask; code: string | undefined; status: "pending" | "approved" | "declined" } | null> {
+  const tasks = (await listClientTasks(email)).filter((t) => tagNames(t).some((n) => n === APPLICANT_TAG || n === PARTNER_TAG));
+  if (!tasks.length) return null;
+  const task = tasks.sort((a, b) => Number(b.date_created || 0) - Number(a.date_created || 0))[0];
+  const tn = tagNames(task);
+  return { task, code: codeOf(task), status: tn.includes(PARTNER_TAG) ? "approved" : tn.includes(DECLINED_TAG) ? "declined" : "pending" };
+}
 
 /** The partner's application task (first one, if they applied twice). */
 export async function findPartner(email: string): Promise<{ task: CuTask; code: string; name: string } | null> {
@@ -153,6 +165,7 @@ function buildReferrals(input: CuTask[], mask = true) {
       recurring: deal.rule?.type === "recurring",
       commission,
       status,
+      country: field(t, "Country") || null,
       task: t,
     };
   });
@@ -221,6 +234,22 @@ export interface AdminPartner {
   taskUrl: string | null;
 }
 
+export interface AdminApplication {
+  id: string;
+  code: string | null;
+  name: string;
+  company: string | null;
+  email: string | null;
+  date: string;
+  status: "pending" | "declined";
+  audience: string | null;
+  site: string | null;
+  plan: string | null;
+  services: string | null;
+  recruitedBy: string | null;
+  taskUrl: string | null;
+}
+
 export interface AdminReferral extends Referral {
   partnerCode: string;
   partnerName: string;
@@ -266,7 +295,7 @@ export async function adminOverview() {
       const tn = tagNames(r.task);
       referrals.push({
         id: r.id, date: r.date, client: r.client, service: r.service, pkg: r.pkg, value: r.value, recurring: r.recurring,
-        commission: r.commission, status: r.status,
+        commission: r.commission, status: r.status, country: r.country,
         partnerCode: code,
         partnerName: partners[partners.length - 1].name,
         clientEmail: emailFromTask(r.task),
@@ -278,6 +307,29 @@ export async function adminOverview() {
   }
 
   referrals.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
+  // Applications waiting for a decision (and recently declined ones).
+  const applications: AdminApplication[] = tasks
+    .filter((t) => tagNames(t).includes(APPLICANT_TAG) && !tagNames(t).includes(PARTNER_TAG))
+    .sort((a, b) => Number(b.date_created || 0) - Number(a.date_created || 0))
+    .map((t) => {
+      const name = clientName(t.name);
+      return {
+        id: t.id,
+        code: codeOf(t) || null,
+        name: name.replace(/\s*\([^)]*\)\s*$/, "").trim() || "Applicant",
+        company: name.match(/\(([^)]+)\)\s*$/)?.[1] || null,
+        email: emailFromTask(t),
+        date: new Date(Number(t.date_created || Date.now())).toISOString(),
+        status: tagNames(t).includes(DECLINED_TAG) ? "declined" : "pending",
+        audience: field(t, "Audience") || null,
+        site: field(t, "Website / profile") || null,
+        plan: field(t, "How they'll promote") || null,
+        services: field(t, "Services to promote") || null,
+        recruitedBy: tagNames(t).find((n) => n.startsWith("recruited-"))?.slice(10) || null,
+        taskUrl: taskUrl(t.id) || null,
+      };
+    });
   const add = (k: keyof PartnerStats) => partners.reduce((a, p) => a + (Number(p.stats[k]) || 0), 0);
   const monthAgo = Date.now() - 30 * DAY;
   const totals = {
@@ -290,8 +342,9 @@ export async function adminOverview() {
     approved: add("approved"),
     paidOut: add("paidOut"),
     pipeline: add("potential"),
+    applicationsPending: applications.filter((a) => a.status === "pending").length,
   };
-  return { totals, partners: partners.reverse(), referrals };
+  return { totals, partners: partners.reverse(), referrals, applications };
 }
 
 /** Admin action on a referral task: approve commission early, mark it paid out, or undo both. */

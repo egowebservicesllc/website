@@ -39,6 +39,8 @@ export const ENV = {
   // Partner program emails (welcome pack, sign-in links); replies go to affiliates@
   emailFromAffiliates: e("EMAIL_FROM_AFFILIATES", "EGO Partner Program <affiliates@egowebservices.com>"),
   affiliatesReplyTo: e("AFFILIATES_REPLY_TO", "affiliates@egowebservices.com"),
+  // "true" = approve partner applications automatically (old behaviour). Default: you approve or decline in /affiliates/admin.
+  affiliateAutoApprove: e("AFFILIATE_AUTO_APPROVE", "false").toLowerCase() === "true",
   // Team copy of every lead and order (full details + AI draft). INTERNAL_NOTIFY_EMAIL is the old name.
   teamNotifyEmail: e("TEAM_NOTIFY_EMAIL", e("INTERNAL_NOTIFY_EMAIL", "info@egowebservices.com")),
   // Who can open the partner admin dashboard (/affiliates/admin); comma-separated.
@@ -46,6 +48,10 @@ export const ENV = {
   signatureName: e("SIGNATURE_NAME", "The EGO Web Services team"),
   calendlyUrl: e("CALENDLY_URL", "https://calendly.com/egowebservices/30min"),
   responseTime: e("RESPONSE_TIME", "1 business day"),
+
+  // Partner link clicks (Upstash Redis, connected from Vercel → Storage). No IP addresses are stored.
+  redisUrl: e("KV_REST_API_URL", e("UPSTASH_REDIS_REST_URL")),
+  redisToken: e("KV_REST_API_TOKEN", e("UPSTASH_REDIS_REST_TOKEN")),
 
   // Stripe
   stripeSecretKey: e("STRIPE_SECRET_KEY"),
@@ -64,6 +70,7 @@ export const has = {
   stripe: () => Boolean(ENV.stripeSecretKey),
   portal: () => Boolean(ENV.portalSecret && ENV.portalSecret.length >= 16),
   ai: () => Boolean(ENV.anthropicApiKey),
+  redis: () => Boolean(ENV.redisUrl && ENV.redisToken),
 };
 
 export function log(event: string, data: Record<string, unknown> = {}) {

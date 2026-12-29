@@ -113,3 +113,58 @@ export function partnerLoginEmail(link: string) {
   });
   return { subject: "Your EGO partner dashboard sign-in link", text, html };
 }
+
+/** Sent straight after someone applies, while the team reviews the application. */
+export function partnerReceivedEmail(name: string) {
+  const first = name.split(/\s+/)[0] || "there";
+  const text = [
+    `Hi ${first},`,
+    "",
+    "Thanks for applying to the EGO Partner Program. We've received your application and our partner team will review it within 2 business days.",
+    "",
+    "If you're approved, you'll get your referral code, your partner dashboard and the full partner kit by email. You don't need to do anything else for now.",
+    "",
+    "Questions in the meantime? Just reply to this email.",
+    "",
+    "The EGO Partner Team",
+  ].join("\n");
+  const html = layout({
+    heading: `Thanks for applying, ${first}`,
+    bodyHtml: [
+      p(`We've received your application to the EGO Partner Program. Our partner team reviews every application and will get back to you within <strong>2 business days</strong>.`),
+      p(`If you're approved, you'll receive your referral code, your partner dashboard sign-in and the full partner kit (commission plan, quick guide, banners and ready-made posts) by email.`),
+      p(`Questions in the meantime? Just reply to this email.`),
+      p(`The EGO Partner Team`),
+    ].join("\n"),
+    footnote: "You're receiving this because you applied to the EGO Partner Program.",
+  });
+  return { subject: "We've received your EGO Partner Program application", html, text };
+}
+
+/** Polite decline, with an optional reason written by the team. */
+export function partnerDeclinedEmail(name: string, reason?: string) {
+  const first = name.split(/\s+/)[0] || "there";
+  const why = (reason || "").trim().slice(0, 800);
+  const text = [
+    `Hi ${first},`,
+    "",
+    "Thank you for your interest in the EGO Partner Program. After reviewing your application, we're not able to approve it at this time.",
+    ...(why ? ["", why] : []),
+    "",
+    "This isn't necessarily final: if your audience or plans change, you're welcome to apply again in the future. And if you or someone you know needs our services, we'd still love to help.",
+    "",
+    "The EGO Partner Team",
+  ].join("\n");
+  const html = layout({
+    heading: "About your partner application",
+    bodyHtml: [
+      p(`Hi ${esc(first)},`),
+      p(`Thank you for your interest in the EGO Partner Program. After reviewing your application, we're not able to approve it at this time.`),
+      ...(why ? [p(esc(why).replace(/\n/g, "<br>"))] : []),
+      p(`This isn't necessarily final: if your audience or plans change, you're welcome to apply again in the future. And if you or someone you know needs our services, we'd still love to help.`),
+      p(`The EGO Partner Team`),
+    ].join("\n"),
+    footnote: "You're receiving this because you applied to the EGO Partner Program.",
+  });
+  return { subject: "Your EGO Partner Program application", html, text };
+}
