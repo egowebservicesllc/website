@@ -81,7 +81,7 @@ export default function About() {
               </motion.p>
               
               <motion.p variants={fadeInUp} className="text-lg text-slate-700 leading-relaxed">
-                We believe that enterprise-grade technology shouldn't be a mystery. We speak in plain English, we hire senior engineers, and we build systems designed to run reliably for years, not just until the end of the contract.
+                We believe that enterprise-grade technology shouldn't be a mystery. We speak in plain English, we hire real experts, and we build systems designed to run reliably for years, not just until the end of the contract.
               </motion.p>
 
               <motion.p variants={fadeInUp} className="text-lg text-slate-700 leading-relaxed">
@@ -177,7 +177,7 @@ export default function About() {
                 desc: "We don't chase the newest shiny framework unless it solves a real problem. We build on battle-tested, secure technologies that won't require a total rewrite in two years."
               },
               {
-                title: "Senior Expertise",
+                title: "Real Expertise",
                 desc: "Your project won't be sold by a senior partner and then handed off to a junior team. You work directly with experienced professionals who know how to deliver."
               },
               {
@@ -210,7 +210,7 @@ export default function About() {
           className="container mx-auto px-4"
         >
           <h2 className="text-3xl font-bold text-slate-900 mb-4">Looking for a reliable technical partner?</h2>
-          <p className="text-lg text-slate-600 mb-8 max-w-xl mx-auto">Tell us what you're working on and get a free, fixed-price quote from a senior engineer.</p>
+          <p className="text-lg text-slate-600 mb-8 max-w-xl mx-auto">Tell us what you're working on and get a free, fixed-price quote from an expert.</p>
           <Button asChild size="lg" className="h-14 px-10 text-lg rounded-full hover:scale-105 transition-transform">
             <Link href="/contact">
               Get a Free Quote

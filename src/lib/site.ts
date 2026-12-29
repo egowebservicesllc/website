@@ -135,11 +135,11 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "Can you host and maintain the website you build?",
-    a: "Yes. We offer managed hosting from $9/month up to dedicated servers and custom cloud setups, with automated backups, 24/7 monitoring and support from the same senior engineers who built your site.",
+    a: "Yes. We offer managed hosting from $9/month up to dedicated servers and custom cloud setups, with automated backups, 24/7 monitoring and support from the same experts who built your site.",
   },
   {
     q: "Who will actually work on my project?",
-    a: "Senior engineers and designers. Your project is not sold by a partner and then handed to a junior team. You talk directly to the people doing the work, in plain English.",
+    a: "Real experts. Your project is not sold by a partner and then handed to a junior team. You talk directly to the people doing the work, in plain English.",
   },
   {
     q: "How do I get started?",
@@ -176,7 +176,7 @@ export const PAGES: Record<string, PageSeo> = {
     name: "Home",
     title: "Google Cloud Partner, Hosting & Web Dev",
     description:
-      "Google Cloud Partner since 2016: cloud migration on Google Cloud, AWS and Azure, managed cloud, hosting from $9/mo and web development by senior engineers.",
+      "Google Cloud Partner since 2016: cloud migration on Google Cloud, AWS and Azure, managed cloud, hosting from $9/mo and web development by experts.",
     faq: HOME_FAQ,
   },
   "/services": {
@@ -206,7 +206,7 @@ export const PAGES: Record<string, PageSeo> = {
     name: "About",
     title: "About Us: Cloud & Web Agency Since 2016",
     description:
-      "EGO Web Services is a Google Cloud Partner founded in 2016. Senior engineers build, host and run dependable technology for businesses worldwide.",
+      "EGO Web Services is a Google Cloud Partner founded in 2016. Experts build, host and run dependable technology for businesses worldwide.",
   },
   "/support": {
     path: "/support",
@@ -220,7 +220,7 @@ export const PAGES: Record<string, PageSeo> = {
     name: "Contact",
     title: "Contact Us: Get a Free Quote",
     description:
-      "Tell us about your project and get a free, no-obligation quote within 1 business day, or book a 30-minute call with a senior engineer.",
+      "Tell us about your project and get a free, no-obligation quote within 1 business day, or book a 30-minute call with an expert.",
   },
   "/404": {
     path: "/404",
@@ -235,7 +235,7 @@ PAGES["/thank-you"] = {
   path: "/thank-you",
   name: "Thank you",
   title: "Thank You: Request Received",
-  description: "Thanks for contacting EGO Web Services. A senior engineer will be in touch shortly.",
+  description: "Thanks for contacting EGO Web Services. An expert will be in touch shortly.",
   noindex: true,
 };
 PAGES["/checkout"] = {
@@ -334,7 +334,7 @@ PAGES["/free-cloud-cost-review"] = {
   path: "/free-cloud-cost-review",
   name: "Free cloud cost review",
   title: "Free Cloud Cost Review (AWS, GCP, Azure)",
-  description: "Send us your cloud bill and a senior engineer will point out where you're overpaying on AWS, Google Cloud or Azure. Free, no obligation.",
+  description: "Send us your cloud bill and an expert will point out where you're overpaying on AWS, Google Cloud or Azure. Free, no obligation.",
 };
 PAGES["/design-my-cloud"] = {
   path: "/design-my-cloud",

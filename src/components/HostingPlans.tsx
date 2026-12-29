@@ -19,7 +19,7 @@ function groupFromHash(hash: string): GroupId | null {
   const g = HOSTING_GROUPS.find((x) => x.anchor === h);
   if (g) return g.id;
   const p = hostingPackages().find((x) => pkgAnchor(x.name) === h);
-  return p?.group && p.group !== "cloud" ? (p.group as GroupId) : null;
+  return p?.group && p.group !== "cloud" && p.group !== "sprint" ? (p.group as GroupId) : null;
 }
 
 /**

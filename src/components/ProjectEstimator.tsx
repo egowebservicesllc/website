@@ -177,7 +177,7 @@ export function ProjectEstimator({ className, id = "estimator" }: { className?: 
                   </Button>
                 </div>
                 <p className="mt-4 text-sm text-slate-500">
-                  Free and no obligation. Your answers are pre-filled, and a senior engineer replies within {BUSINESS.responseTime}.
+                  Free and no obligation. Your answers are pre-filled, and an expert replies within {BUSINESS.responseTime}.
                 </p>
               </motion.div>
             )}

@@ -113,7 +113,7 @@ export default function HealthCheck() {
                 <p className="text-sm font-semibold text-primary">Recommended next step</p>
                 <p className="font-bold text-slate-900 mt-1">{next.label}</p>
                 <p className="text-slate-700 mt-1">{next.text}</p>
-                <Link href={next.href} className="inline-flex items-center gap-1.5 mt-3 font-semibold text-primary">Learn more <ArrowRight className="w-4 h-4" /></Link>
+                <Link href={next.href} className="inline-flex items-center gap-1.5 mt-3 font-semibold text-primary">{next.href.startsWith("/checkout") ? "See the package" : "Learn more"} <ArrowRight className="w-4 h-4" /></Link>
               </div>
 
               <div className="grid md:grid-cols-[1fr_1.2fr] gap-8 items-start print:hidden">

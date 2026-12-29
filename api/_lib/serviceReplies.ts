@@ -37,12 +37,12 @@ const TOPICS: Record<string, Topic> = {
   assessment: {
     id: "assessment", label: "Cloud Readiness Assessment",
     next: [
-      "A senior cloud engineer reviews your request and replies with a few scoping questions.",
+      "A cloud expert reviews your request and replies with a few scoping questions.",
       "We agree a short kickoff call and confirm the fixed price ($2,000).",
       "You receive an inventory of your systems, a monthly cloud cost estimate, the recommended platform and a written migration roadmap.",
     ],
     nextPaid: [
-      "A senior cloud engineer contacts you to book the kickoff call.",
+      "A cloud expert contacts you to book the kickoff call.",
       "We request read-only access to your current environment (we'll send exact, safe instructions).",
       "You receive your report: security review, cost estimate, recommended platform and migration roadmap.",
     ],
@@ -57,25 +57,25 @@ const TOPICS: Record<string, Topic> = {
   },
   aws: {
     id: "aws", label: "AWS",
-    next: ["A senior engineer with AWS experience reviews your request.", "We reply with a few questions and suggest a short call.", "You get a clear plan and fixed quote, whether it's a migration, a cost review or managed AWS."],
+    next: ["An AWS expert reviews your request.", "We reply with a few questions and suggest a short call.", "You get a clear plan and fixed quote, whether it's a migration, a cost review or managed AWS."],
     need: ["What you run on AWS today, or want to move there", "Your current monthly AWS bill, if you'd like a cost review", "Any security or compliance requirements", "Your timeline"],
     links: [["AWS consulting", "/aws"], ["AWS vs Google Cloud vs Azure guide", "/blog/aws-vs-google-cloud-vs-azure"]],
   },
   azure: {
     id: "azure", label: "Microsoft Azure",
-    next: ["A senior engineer with Microsoft Azure experience reviews your request.", "We reply with a few questions and suggest a short call.", "You get a clear plan and fixed quote, including whether your existing Microsoft licences can lower the cost (Azure Hybrid Benefit)."],
+    next: ["An Azure expert reviews your request.", "We reply with a few questions and suggest a short call.", "You get a clear plan and fixed quote, including whether your existing Microsoft licences can lower the cost (Azure Hybrid Benefit)."],
     need: ["Your Microsoft setup: Microsoft 365, Windows Server, SQL Server, Active Directory", "What you'd like to move or build on Azure", "Number of users and servers", "Your timeline"],
     links: [["Microsoft Azure services", "/azure"], ["AWS vs Google Cloud vs Azure guide", "/blog/aws-vs-google-cloud-vs-azure"]],
   },
   managed: {
     id: "managed", label: "Managed cloud",
-    next: ["A senior engineer reviews your current setup and goals.", "We suggest a short call to understand what needs monitoring, securing and optimising.", "You get a managed plan with a clear monthly scope and price."],
+    next: ["An expert reviews your current setup and goals.", "We suggest a short call to understand what needs monitoring, securing and optimising.", "You get a managed plan with a clear monthly scope and price."],
     need: ["Which cloud(s) you use today", "Roughly what you spend per month", "Your biggest pain point: cost, security, downtime or lack of in-house skills", "Who should receive alerts and reports"],
     links: [["Managed cloud", "/managed-cloud"], ["Pricing", "/pricing"]],
   },
   migration: {
     id: "migration", label: "Cloud migration",
-    next: ["A senior cloud engineer reviews your request.", "We reply with scoping questions and suggest a short call.", "You get a written plan and fixed quote. If you're not sure what you have, we usually start with the $2,000 readiness assessment."],
+    next: ["A cloud expert reviews your request.", "We reply with scoping questions and suggest a short call.", "You get a written plan and fixed quote. If you're not sure what you have, we usually start with the $2,000 readiness assessment."],
     need: ["What you want to move: servers, apps, databases, file shares", "Where it runs today and which cloud you're considering", "How much downtime is acceptable", "Any deadline"],
     links: [["Cloud migration services", "/cloud-migration"], ["Google Cloud migration cost guide", "/blog/google-cloud-migration-cost"]],
   },
@@ -103,7 +103,7 @@ const TOPICS: Record<string, Topic> = {
   },
   cloudhosting: {
     id: "cloudhosting", label: "Cloud hosting",
-    next: ["A senior engineer reviews what you want to host.", "We recommend Google Cloud, AWS or Azure and a setup sized to your traffic.", "You get a clear monthly estimate and a fixed setup price."],
+    next: ["An expert reviews what you want to host.", "We recommend Google Cloud, AWS or Azure and a setup sized to your traffic.", "You get a clear monthly estimate and a fixed setup price."],
     need: ["What you want to host and expected traffic", "Any preferred cloud provider or region", "Uptime and scaling requirements"],
     links: [["Cloud regions", "/cloud-regions"], ["Managed cloud", "/managed-cloud"]],
   },
@@ -116,26 +116,26 @@ const TOPICS: Record<string, Topic> = {
   // ---------- Web development ----------
   website: {
     id: "website", label: "Website",
-    next: ["A senior developer reviews your request.", "We reply with a few questions about pages, content and features, or book a short call.", "You get a fixed quote and proposed timeline. Starter websites begin at $1,500."],
+    next: ["An expert developer reviews your request.", "We reply with a few questions about pages, content and features, or book a short call.", "You get a fixed quote and proposed timeline. Starter websites begin at $1,500."],
     need: ["Your current website (if any) and 2–3 websites you like", "The pages you need (for example Home, Services, About, Contact)", "Whether you have text, photos and a logo ready", "Any features: booking, forms, blog, multiple languages"],
     links: [["Our work", "/portfolio"], ["Web development pricing", "/pricing"]],
   },
   webapp: {
     id: "webapp", label: "Web application",
-    next: ["A senior developer reviews your request.", "We book a short call to understand users, workflows and integrations.", "You get a scoped proposal with a fixed quote. Business applications start at $4,000."],
+    next: ["An expert developer reviews your request.", "We book a short call to understand users, workflows and integrations.", "You get a scoped proposal with a fixed quote. Business applications start at $4,000."],
     need: ["What the app should do and who will use it", "Any systems it must connect to (payments, CRM, accounting…)", "Examples of similar tools you like", "Your timeline and budget range"],
     links: [["Our work", "/portfolio"], ["Pricing", "/pricing"]],
   },
   ecommerce: {
     id: "ecommerce", label: "Online shop",
-    next: ["A senior developer reviews your request.", "We book a short call about products, payments and shipping.", "You get a fixed quote and plan. E-commerce platforms start at $8,500."],
+    next: ["An expert developer reviews your request.", "We book a short call about products, payments and shipping.", "You get a fixed quote and plan. E-commerce platforms start at $8,500."],
     need: ["Roughly how many products you sell", "Payment and shipping methods you need", "Any current shop platform (Shopify, WooCommerce…) and stock system", "Shops you like the look of"],
     links: [["Our work", "/portfolio"], ["Pricing", "/pricing"]],
   },
   // ---------- Mobile ----------
   mobile: {
     id: "mobile", label: "Mobile app",
-    next: ["A senior developer reviews your idea.", "We book a short call to agree the essential features for a first version.", "You get a proposal and fixed quote. MVP apps start at $6,000."],
+    next: ["An expert developer reviews your idea.", "We book a short call to agree the essential features for a first version.", "You get a proposal and fixed quote. MVP apps start at $6,000."],
     need: ["What the app does and who it's for", "iPhone, Android or both", "Must-have features for version 1", "Any designs, sketches or similar apps you like"],
     links: [["Our work", "/portfolio"], ["Pricing", "/pricing"]],
   },
@@ -194,7 +194,7 @@ const TOPICS: Record<string, Topic> = {
   // ---------- Free offers (lead magnets) ----------
   costreview: {
     id: "costreview", label: "Free cloud cost review",
-    next: ["A senior cloud engineer reads your request and replies with the safest way to share your bill (a PDF invoice or a read-only billing export).", "We review where the money goes: oversized machines, idle resources, storage, network traffic and unused discounts.", "You receive a short written summary of the biggest savings and what each change involves. It's free and there's no obligation."],
+    next: ["A cloud expert reads your request and replies with the safest way to share your bill (a PDF invoice or a read-only billing export).", "We review where the money goes: oversized machines, idle resources, storage, network traffic and unused discounts.", "You receive a short written summary of the biggest savings and what each change involves. It's free and there's no obligation."],
     need: ["Your last 1–3 monthly cloud invoices, or a billing export (CSV)", "A rough list of what runs there (servers, databases, Kubernetes…)", "Any existing commitments, such as reserved instances, savings plans or committed-use discounts", "Anything that must not change (for example a compliance requirement)"],
     links: [["Managed cloud & cost optimisation", "/managed-cloud"], ["Cloud solution blueprints", "/solutions"]],
   },
@@ -206,14 +206,14 @@ const TOPICS: Record<string, Topic> = {
   },
   checklist: {
     id: "checklist", label: "Cloud migration checklist",
-    next: ["Your checklist is linked below, so you can download it again any time.", "Work through it with your team; each section flags the questions that change cost and risk most.", "Stuck on a step? Reply to this email and a senior cloud engineer will answer, free."],
+    next: ["Your checklist is linked below, so you can download it again any time.", "Work through it with your team; each section flags the questions that change cost and risk most.", "Stuck on a step? Reply to this email and a cloud expert will answer, free."],
     need: ["Nothing yet. If you'd like a second opinion, reply with what you're planning to move and which cloud you're considering"],
     links: [["Cloud migration checklist (print or save as PDF)", "/downloads/cloud-migration-checklist.html"], ["Cloud solution blueprints", "/solutions"], ["Google Cloud migration cost guide", "/blog/google-cloud-migration-cost"]],
   },
   // ---------- Fallback ----------
   general: {
     id: "general", label: "your project",
-    next: ["A senior member of our team reviews your message.", "We reply with any questions, or suggest a short call.", "You get a clear recommendation and a fixed quote."],
+    next: ["An expert from our team reviews your message.", "We reply with any questions, or suggest a short call.", "You get a clear recommendation and a fixed quote."],
     need: ["A few lines about your business and what you want to achieve", "Any deadline or budget range", "Links to your current website or examples you like"],
     links: [["Our services", "/services"], ["Pricing", "/pricing"]],
   },

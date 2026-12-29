@@ -26,9 +26,9 @@ const PAGES: Record<Offer, OfferPage> = {
     eyebrow: "Free · AWS, Google Cloud & Azure",
     h1: "Find out where you're overpaying for cloud",
     intro:
-      "Most cloud bills carry waste: oversized servers, forgotten resources, the wrong storage class and discounts nobody switched on. Send us your bill and a senior engineer will show you where the savings are.",
+      "Most cloud bills carry waste: oversized servers, forgotten resources, the wrong storage class and discounts nobody switched on. Send us your bill and an expert will show you where the savings are.",
     points: [
-      "Reviewed by a senior cloud engineer, not a tool",
+      "Reviewed by a cloud expert, not a tool",
       "Covers compute, storage, databases, Kubernetes and network costs",
       "A short written summary of the biggest savings and the effort involved",
       "Free, with no obligation to work with us",
@@ -78,7 +78,7 @@ const PAGES: Record<Offer, OfferPage> = {
     how: [
       { t: "Enter your name and email", d: "The checklist opens straight away. Print it or save it as a PDF." },
       { t: "Work through it with your team", d: "Tick off each item; the questions that change cost and risk most are marked." },
-      { t: "Want a second opinion?", d: "Reply to our email and a senior cloud engineer will answer, free." },
+      { t: "Want a second opinion?", d: "Reply to our email and a cloud expert will answer, free." },
     ],
     formTitle: "Download the checklist",
     icon: FileCheck2,
@@ -162,7 +162,7 @@ export function FreeOffersStrip({ className }: { className?: string }) {
     checklist: "Cloud migration checklist",
   };
   const sub: Record<Offer, string> = {
-    "cost-review": "A senior engineer shows you where your AWS, Google Cloud or Azure bill can shrink.",
+    "cost-review": "An expert shows you where your AWS, Google Cloud or Azure bill can shrink.",
     "website-check": "Speed, SEO and mobile check with the top fixes in priority order.",
     checklist: "The 40-point checklist our engineers use before every cloud move.",
   };

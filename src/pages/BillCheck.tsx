@@ -135,7 +135,7 @@ export default function BillCheck() {
               <div className="grid md:grid-cols-[1fr_1.2fr] gap-8 items-start">
                 <div>
                   <h3 className="text-2xl font-bold text-slate-900">Get the exact savings</h3>
-                  <p className="text-slate-600 mt-3">This shows where to look. Our free cost review shows exactly what to change, how much it saves each month and how much effort it takes, checked by a senior cloud engineer.</p>
+                  <p className="text-slate-600 mt-3">This shows where to look. Our free cost review shows exactly what to change, how much it saves each month and how much effort it takes, checked by a cloud expert.</p>
                   <p className="text-sm text-slate-500 mt-4">Sending this form shares only the service totals shown here, not your file.</p>
                   <Link href="/free-cloud-cost-review" className="inline-flex items-center gap-1.5 mt-6 font-semibold text-primary">How the free cost review works <ArrowRight className="w-4 h-4" /></Link>
                 </div>

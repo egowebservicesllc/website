@@ -73,7 +73,7 @@ export function EngagePrompt() {
           <div className="flex items-center gap-3 mb-4">
             <BrandLogo size={40} />
             <div>
-              <p className="font-bold text-slate-900 leading-tight">Talk to a senior engineer</p>
+              <p className="font-bold text-slate-900 leading-tight">Talk to an expert</p>
               <p className="text-sm text-slate-500">Free 30-minute consultation</p>
             </div>
           </div>

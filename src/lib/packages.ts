@@ -12,7 +12,7 @@ export interface PackageCheckout {
   amountCents: number;
   interval?: "month" | "year";
 }
-export type HostingGroup = "shared" | "vps" | "dedicated" | "cloud";
+export type HostingGroup = "shared" | "vps" | "dedicated" | "cloud" | "sprint";
 export interface Package {
   name: string;
   /** Hosting only: which plan family the package belongs to. */
@@ -21,6 +21,10 @@ export interface Package {
   specs?: [string, string][];
   /** Subscription can also be paid yearly (10 x monthly: 2 months free). */
   yearly?: boolean;
+  /** Fixed-price cloud packages: delivery time shown on the card. */
+  delivery?: string;
+  /** Short line under the name. */
+  tagline?: string;
   price: string;
   billing: string;
   features: string[];
@@ -38,18 +42,27 @@ export const PACKAGE_SERVICES: PackageService[] = [
   {
     id: 'consulting',
     title: 'Cloud Consulting & Migration',
-    description: 'Google Cloud Partner. Assessments, migrations and managed cloud on Google Cloud, AWS and Microsoft Azure, delivered by senior engineers.',
+    description: 'Google Cloud Partner. Assessments, migrations and managed cloud on Google Cloud, AWS and Microsoft Azure, delivered by experts.',
     packages: [
       { name: 'Cloud Readiness Assessment', price: '$2,000', billing: ' flat', checkout: { mode: 'payment', amountCents: 200000 }, features: ['Infrastructure & Security Review', 'Cost Estimate (GCP / AWS / Azure)', 'Recommended Target Platform', 'Written Migration Roadmap'] },
       { name: 'Cloud Migration', price: '$5,500', billing: ' start', features: ['Secure Landing Zone Setup', 'Staged Workload Migration', 'Backup & Disaster Recovery', 'Staff Training & Handover'], recommended: true },
       { name: 'Managed Cloud & IT', price: '$9,000', billing: ' start', features: ['24/7 Monitoring & Support', 'Cost Optimization (FinOps)', 'Security Hardening', 'CTO-level Advisory'] },
-      { name: 'Enterprise & Multi-Cloud', price: 'Custom', billing: '', features: ['Multi-Cloud Architecture', 'Kubernetes (GKE / EKS / AKS)', 'Compliance & Governance', 'Long-term Roadmap'] }
+      { name: 'Enterprise & Multi-Cloud', price: 'Custom', billing: '', features: ['Multi-Cloud Architecture', 'Kubernetes (GKE / EKS / AKS)', 'Compliance & Governance', 'Long-term Roadmap'] },
+      // Fixed-price cloud packages (buy online). Google Cloud, AWS or Azure.
+      { name: 'Security Health Check', group: 'sprint', price: '$1,200', billing: ' flat', delivery: '5 business days', tagline: 'Find and fix the risky settings', checkout: { mode: 'payment', amountCents: 120000 },
+        features: ['Access, roles & MFA review', 'Scan for risky settings & open ports', 'Backup and logging check', 'Written fix plan with priorities', '1-hour results call'] },
+      { name: 'Cost Optimization Sprint', group: 'sprint', price: '$1,500', billing: ' flat', delivery: '2 weeks', tagline: 'Cut the bill, keep the performance', recommended: true, checkout: { mode: 'payment', amountCents: 150000 },
+        features: ['Right-sizing & idle resource clean-up', 'Committed-use, Savings Plan or reservation advice', 'Savings applied for you, with your approval', 'Budgets & cost alerts set up', 'Before/after savings report'] },
+      { name: 'Disaster Recovery Setup', group: 'sprint', price: '$3,500', billing: ' flat', delivery: '2–3 weeks', tagline: 'Come back fast when things break', checkout: { mode: 'payment', amountCents: 350000 },
+        features: ['Automated, encrypted backups', 'Standby in a second region or zone', 'Recovery time & data loss targets agreed', 'Tested restore drill', 'Written recovery runbook'] },
+      { name: 'Kubernetes Launch', group: 'sprint', price: '$4,900', billing: ' flat', delivery: '3–4 weeks', tagline: 'A production-ready cluster, done right', checkout: { mode: 'payment', amountCents: 490000 },
+        features: ['GKE, EKS or AKS cluster with autoscaling', 'CI/CD pipeline for your app', 'Infrastructure as code (Terraform)', 'Monitoring, logging & alerts', 'Handover session & documentation'] }
     ]
   },
   {
     id: 'hosting',
     title: 'Enterprise Hosting',
-    description: 'Managed Shared, VPS and Dedicated hosting in the United States, Europe and the Middle East, monitored 24/7 by senior engineers.',
+    description: 'Managed Shared, VPS and Dedicated hosting in the United States, Europe and the Middle East, monitored 24/7 by experts.',
     packages: [
       // Shared hosting (cPanel)
       { name: 'Shared Starter', group: 'shared', price: '$9', billing: '/mo', yearly: true, checkout: { mode: 'subscription', amountCents: 900, interval: 'month' }, features: ['1 website', '10GB NVMe storage', '5 email accounts', 'Free SSL & weekly backups'],
@@ -145,7 +158,7 @@ const GC_FEATURE: Record<string, string> = {
 export const googleCloudFeature = (f: string) => GC_FEATURE[f] ?? f;
 
 /** Hosting plan families, in the order they're shown. */
-export const HOSTING_GROUPS: { id: Exclude<HostingGroup, "cloud">; label: string; anchor: string; tagline: string }[] = [
+export const HOSTING_GROUPS: { id: Exclude<HostingGroup, "cloud" | "sprint">; label: string; anchor: string; tagline: string }[] = [
   { id: "shared", label: "Shared Hosting", anchor: "shared-hosting", tagline: "Managed cPanel hosting for business websites, blogs and small shops." },
   { id: "vps", label: "VPS Hosting", anchor: "vps-hosting", tagline: "Guaranteed CPU and RAM with root access, fully managed for you." },
   { id: "dedicated", label: "Dedicated Servers", anchor: "dedicated-servers", tagline: "A whole physical server for maximum performance, privacy and control." },

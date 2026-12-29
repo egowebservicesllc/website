@@ -31,7 +31,7 @@ export default function Contact() {
               Whether you need robust enterprise hosting or a custom application, our team is ready to help. Reach out for a free quote or consultation.
             </motion.p>
             <motion.ul variants={fadeInUp} className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600">
-              {["Free, no-obligation quote", `Reply within ${BUSINESS.responseTime}`, "Talk to a senior engineer"].map((item) => (
+              {["Free, no-obligation quote", `Reply within ${BUSINESS.responseTime}`, "Talk to an expert"].map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-primary" aria-hidden="true" />
                   {item}
@@ -102,7 +102,7 @@ export default function Contact() {
                     title: "What happens next",
                     content: <ol className="list-decimal list-inside space-y-1 text-sm">
                       <li>We review your request</li>
-                      <li>A senior engineer replies within {BUSINESS.responseTime}</li>
+                      <li>An expert replies within {BUSINESS.responseTime}</li>
                       <li>You get a clear, fixed-price proposal</li>
                     </ol>
                   }

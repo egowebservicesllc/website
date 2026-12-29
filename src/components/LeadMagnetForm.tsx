@@ -18,7 +18,7 @@ export const OFFERS: Record<Offer, { name: string; serviceId: string; service: s
     serviceId: "consulting",
     service: "Cloud Consulting & Migration",
     button: "Get my free cost review",
-    done: `Thanks! A senior cloud engineer will email you within ${BUSINESS.responseTime} with how to share your bill securely. Check your inbox for next steps.`,
+    done: `Thanks! A cloud expert will email you within ${BUSINESS.responseTime} with how to share your bill securely. Check your inbox for next steps.`,
   },
   "website-check": {
     name: "Free Website Check",

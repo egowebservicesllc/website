@@ -6,7 +6,7 @@ const catalog = PACKAGE_SERVICES.map(
   (s) => `- ${s.title}: ${s.packages.map((p) => `${p.name} ${p.price}${p.billing.trim() ? ` ${p.billing.trim()}` : ""}`).join("; ")}`,
 ).join("\n");
 
-const SYSTEM = `You draft first replies to new enquiries for EGO Web Services, a senior-engineer-led agency serving clients worldwide.
+const SYSTEM = `You draft first replies to new enquiries for EGO Web Services, an expert-led agency serving clients worldwide.
 Services and published starting prices (USD):
 ${catalog}
 
@@ -31,7 +31,7 @@ To send you a fixed, no-surprises quote, could you share:
 2. Any deadline or launch date you're working towards
 3. Your approximate budget range
 
-If it's easier to talk it through, book a free 30-minute call with one of our senior engineers: ${ENV.calendlyUrl}
+If it's easier to talk it through, book a free 30-minute call with one of our experts: ${ENV.calendlyUrl}
 
 Best regards,
 ${ENV.signatureName}`;
@@ -83,7 +83,7 @@ export async function draftReply(lead: Lead): Promise<{ text: string; ai: boolea
 export const NEXT_STEPS: Record<string, string> = {
   hosting: `We set up the hosting account and email the access details: control panel login (plus server/SSH access for VPS and Dedicated), and the DNS/nameserver settings to point their domain. If they already have a site, they can reply with its current host and we'll advise on moving it.`,
   branding: `A designer sends a short brand questionnaire (business, audience, styles they like). The concepts are designed from their answers and shared for feedback, followed by the final files.`,
-  consulting: `A senior cloud engineer books a kickoff call and asks for read-only access to the current environment. After the review they receive the written report: security review, cost estimate, recommended platform and migration roadmap.`,
+  consulting: `A cloud expert books a kickoff call and asks for read-only access to the current environment. After the review they receive the written report: security review, cost estimate, recommended platform and migration roadmap.`,
 };
 
 const firstName = (n: string) => n.split(/\s+/)[0] || "there";
@@ -108,7 +108,7 @@ export interface FixedEmailContext {
 }
 
 function fixedFallback(kind: "order_received" | "payment_received", c: FixedEmailContext) {
-  const steps = NEXT_STEPS[c.serviceId] || `A senior engineer will contact you to get started.`;
+  const steps = NEXT_STEPS[c.serviceId] || `An expert will contact you to get started.`;
   if (kind === "payment_received") {
     return `Hi ${firstName(c.lead.name)},
 
@@ -136,7 +136,7 @@ export async function writeFixedEmail(kind: "order_received" | "payment_received
     `Service: ${c.serviceTitle}`,
     `Package: ${c.packageName}`,
     `Price: ${c.priceLabel}`,
-    `What happens after payment: ${NEXT_STEPS[c.serviceId] || "A senior engineer contacts them to get started."}`,
+    `What happens after payment: ${NEXT_STEPS[c.serviceId] || "An expert contacts them to get started."}`,
     `Our first response time: within ${ENV.responseTime}`,
     kind === "order_received"
       ? c.paymentReady
