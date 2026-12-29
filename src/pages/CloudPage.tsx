@@ -8,6 +8,7 @@ import { Seo } from "@/components/Seo";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { FaqSection } from "@/components/FaqSection";
+import { FreeTools } from "@/components/FreeTools";
 import { PromoVideo } from "@/components/PromoVideo";
 import { BUSINESS, MARKETS, PARTNERS, GOOGLE_CLOUD_CERTIFICATIONS } from "@/lib/site";
 import { PlatformLogos } from "@/components/PlatformLogos";
@@ -393,6 +394,8 @@ export default function CloudPage({ path }: { path: string }) {
           </div>
         </div>
       </section>
+
+      <FreeTools />
 
       <FaqSection items={page.faq} className="py-24 bg-white" />
 
