@@ -57,12 +57,12 @@ export const CLOUD_PAGES: CloudPageConfig[] = [
     h1: "Google Cloud consulting & migration",
     h1Highlight: "from a Google Cloud Partner.",
     intro:
-      "We help businesses plan, migrate, build and run on Google Cloud: architecture, landing zones, Kubernetes, data and analytics, security and day-to-day operations, delivered by senior engineers in plain English.",
+      "We help businesses plan, migrate, build and run on Google Cloud: architecture, landing zones, Kubernetes, data and analytics, security and day-to-day operations, delivered by experts in plain English.",
     badge: "EGO Web Services is a Google Cloud Partner",
     whyTitle: "Why Google Cloud, and why work with a partner",
     why: [
       "Google Cloud gives you the same global network and infrastructure that run Google's own products, with strong strengths in data analytics, Kubernetes, AI and security. The challenge for most businesses isn't whether Google Cloud is capable. It's setting it up correctly: projects, networking, identity and billing structured so the platform stays secure and costs stay predictable as you grow.",
-      "As a Google Cloud Partner, we design that foundation with you, migrate your workloads in controlled steps and stay on to operate and optimise them. You work directly with senior engineers who explain every decision in business terms, not a sales team followed by a hand-off.",
+      "As a Google Cloud Partner, we design that foundation with you, migrate your workloads in controlled steps and stay on to operate and optimise them. You work directly with experts who explain every decision in business terms, not a sales team followed by a hand-off.",
       "Google Cloud operates regions across the Americas, Europe, the Middle East, Asia-Pacific and Africa. We choose regions close to your customers and your data-residency requirements, and spread critical workloads across regions for resilience, wherever your business operates.",
     ],
     servicesTitle: "Our Google Cloud services",
@@ -85,7 +85,7 @@ export const CLOUD_PAGES: CloudPageConfig[] = [
       "A secure, well-structured Google Cloud environment",
       "Workloads migrated with a tested cut-over and rollback plan",
       "Predictable monthly spend with budgets and alerts",
-      "Senior engineers on call, 24/7, for managed clients",
+      "Cloud experts on call, 24/7, for managed clients",
     ],
     faq: [
       { q: "Is EGO Web Services a Google Cloud Partner?", a: "Yes. EGO Web Services is a Google Cloud Partner providing Google Cloud consulting, migration and managed services to businesses worldwide." },
@@ -142,7 +142,7 @@ export const CLOUD_PAGES: CloudPageConfig[] = [
     navLabel: "Managed Cloud",
     metaTitle: "Managed Cloud & Cost Optimization",
     metaDescription:
-      "24/7 monitored managed cloud on Google Cloud, AWS and Azure: security hardening, backups, cost savings and CTO-level advice from senior engineers.",
+      "24/7 monitored managed cloud on Google Cloud, AWS and Azure: security hardening, backups, cost savings and CTO-level advice from experts.",
     eyebrow: "Managed Cloud & Cost Optimization",
     h1: "Managed cloud that stays secure,",
     h1Highlight: "fast and on budget.",
@@ -181,10 +181,10 @@ export const CLOUD_PAGES: CloudPageConfig[] = [
     navLabel: "AWS",
     metaTitle: "AWS Consulting & Migration Services",
     metaDescription:
-      "AWS consulting from senior engineers: architecture and cost reviews, migration to AWS, security hardening and managed AWS. Free consultation.",
+      "AWS consulting from experts: architecture and cost reviews, migration to AWS, security hardening and managed AWS. Free consultation.",
     eyebrow: "Amazon Web Services",
     h1: "AWS consulting & migration",
-    h1Highlight: "by senior cloud engineers.",
+    h1Highlight: "by cloud experts.",
     intro:
       "Whether you're moving to AWS, cleaning up an existing account or trying to bring the bill under control, we design, migrate and run AWS environments that are secure, well-architected and cost-efficient.",
     whyTitle: "Get more from AWS, and spend less on it",
@@ -225,7 +225,7 @@ export const CLOUD_PAGES: CloudPageConfig[] = [
       "A clean, secure AWS account structure",
       "Lower and more predictable AWS bills",
       "Reliable, monitored workloads",
-      "Senior engineers who explain every decision",
+      "Experts who explain every decision",
     ],
     faq: [
       { q: "Can you take over an existing AWS account?", a: "Yes. We start with a review of security, architecture and cost, then agree a plan with you before making any changes." },
@@ -300,7 +300,7 @@ export const CLOUD_PAGES: CloudPageConfig[] = [
     navLabel: "Global Regions",
     metaTitle: "Cloud Regions & Data Residency",
     metaDescription:
-      "Choose the right cloud region for speed and data-residency rules: Google Cloud, AWS and Azure regions worldwide, planned by senior cloud engineers.",
+      "Choose the right cloud region for speed and data-residency rules: Google Cloud, AWS and Azure regions worldwide, planned by cloud experts.",
     eyebrow: "Global Cloud · Any Region",
     h1: "Your cloud, in the right region,",
     h1Highlight: "wherever your customers are.",

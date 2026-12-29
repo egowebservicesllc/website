@@ -27,7 +27,7 @@ export interface LandingPageConfig {
   faq: FaqItem[];
   image: string;
   imageAlt: string;
-  /** Who replies and takes the call, e.g. "a senior designer". Default: "a senior engineer". */
+  /** Who replies and takes the call, e.g. "an expert designer". Default: "an expert". */
   team?: string;
   /** Step 3 of "How it works". Default: engineers build, launch and support it 24/7. */
   deliverStep?: string;
@@ -55,12 +55,12 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     serviceId: "consulting",
     metaTitle: "Google Cloud Partner: Migration & Consulting",
     metaDescription:
-      "Move to Google Cloud with a Google Cloud Partner. Senior engineers, staged migrations, managed GCP and help checking Google migration incentives. Free consultation.",
+      "Move to Google Cloud with a Google Cloud Partner. Certified experts, staged migrations, managed GCP and help checking Google migration incentives. Free consultation.",
     eyebrow: "Google Cloud Partner",
     headline: "Move to Google Cloud with",
     highlight: "an official partner beside you.",
     subheadline:
-      "Senior engineers plan, migrate and run your workloads on Google Cloud: secure landing zone, staged cut-over, cost controls and 24/7 support. We'll also check if your migration qualifies for Google incentives.",
+      "Experts plan, migrate and run your workloads on Google Cloud: secure landing zone, staged cut-over, cost controls and 24/7 support. We'll also check if your migration qualifies for Google incentives.",
     bullets: [
       "Google Cloud migration & landing zone",
       "GKE, Cloud Run & BigQuery expertise",
@@ -86,7 +86,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     serviceId: "consulting",
     metaTitle: "Cloud Consulting & Migration: GCP, AWS, Azure",
     metaDescription:
-      "Google Cloud Partner. Senior engineers plan and run your migration to Google Cloud, AWS or Azure and cut cloud waste. Assessments from $2,000. Free consultation.",
+      "Google Cloud Partner. Experts plan and run your migration to Google Cloud, AWS or Azure and cut cloud waste. Assessments from $2,000. Free consultation.",
     eyebrow: "Google Cloud Partner · Cloud Migration",
     headline: "Move to the cloud",
     highlight: "without the downtime or the jargon.",
@@ -101,7 +101,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     priceFrom: "Cloud assessments from $2,000 · Migrations from $5,500",
     benefits: [
       { title: "A plan before any change", desc: "We review your current setup first and hand you a written migration plan, so nothing moves until you know the cost, risk and timeline." },
-      { title: "Engineers, not salespeople", desc: "Your project is run by the senior engineers doing the work, explaining every decision in plain English." },
+      { title: "Experts, not salespeople", desc: "Your project is run by the experts doing the work, explaining every decision in plain English." },
       { title: "Supported after go-live", desc: "We train your staff and stay on for hosting, monitoring and 24/7 support if you need it." },
     ],
     faq: [
@@ -117,12 +117,12 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     serviceId: "hosting",
     metaTitle: "Managed Business Hosting from $9/mo",
     metaDescription:
-      "Fast, secure managed hosting with daily backups, DDoS protection and 24/7 monitoring by senior engineers. Plans from $9/mo, VPS from $45/mo.",
+      "Fast, secure managed hosting with daily backups, DDoS protection and 24/7 monitoring by experts. Plans from $9/mo, VPS from $45/mo.",
     eyebrow: "Managed Enterprise Hosting",
     headline: "Hosting that stays up,",
     highlight: "stays fast and stays secure.",
     subheadline:
-      "Business-critical hosting managed by senior engineers: 24/7 monitoring, automated daily backups and DDoS protection, from a $9/mo site to dedicated servers and custom cloud.",
+      "Business-critical hosting managed by experts: 24/7 monitoring, automated daily backups and DDoS protection, from a $9/mo site to dedicated servers and custom cloud.",
     bullets: [
       "Built for 99.99% uptime, monitored 24/7",
       "Automated daily backups & free SSL",
@@ -153,12 +153,12 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     serviceId: "web-dev",
     metaTitle: "Custom Website & Web App Development",
     metaDescription:
-      "Fast, secure websites and web apps built by senior developers. Starter websites from $1,500, business apps from $4,000. Free, fixed-price quote.",
+      "Fast, secure websites and web apps built by expert developers. Starter websites from $1,500, business apps from $4,000. Free, fixed-price quote.",
     eyebrow: "Web Development",
     headline: "A website that wins you customers,",
     highlight: "built to last.",
     subheadline:
-      "Senior developers build fast, secure, mobile-first websites and web apps with clear fixed pricing, then host and support them so they keep performing.",
+      "Expert developers build fast, secure, mobile-first websites and web apps with clear fixed pricing, then host and support them so they keep performing.",
     bullets: [
       "Custom websites & web applications",
       "E-commerce & payment integration",
@@ -168,7 +168,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     priceFrom: "Websites from $1,500 · Web apps from $4,000 · E-commerce from $8,500",
     benefits: [
       { title: "Fixed price, no surprises", desc: "You get a fixed quote for your exact scope before we start. What we quote is what you pay." },
-      { title: "Senior developers only", desc: "No hand-off to juniors. The people you meet are the people who build your site." },
+      { title: "Expert developers only", desc: "No hand-off to juniors. The people you meet are the people who build your site." },
       { title: "Launch is not the end", desc: "We can host, maintain and support what we build, so your site stays fast and secure." },
     ],
     faq: [
@@ -184,12 +184,12 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     serviceId: "mobile",
     metaTitle: "iOS & Android App Development",
     metaDescription:
-      "Native and cross-platform iOS & Android apps by senior engineers, from MVP to scale. MVP apps from $6,000. Get a free, fixed-price quote.",
+      "Native and cross-platform iOS & Android apps by expert developers, from MVP to scale. MVP apps from $6,000. Get a free, fixed-price quote.",
     eyebrow: "Mobile App Development",
     headline: "Turn your app idea into",
     highlight: "a product people use.",
     subheadline:
-      "Senior engineers design and build iOS and Android apps, from a lean MVP to a scalable platform, backed by secure cloud infrastructure and ongoing support.",
+      "Expert developers design and build iOS and Android apps, from a lean MVP to a scalable platform, backed by secure cloud infrastructure and ongoing support.",
     bullets: [
       "iOS & Android, native or cross-platform",
       "UI/UX design built for real users",
@@ -249,8 +249,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     ],
     image: "/images/consulting.jpg",
     imageAlt: "Designers reviewing brand work",
-    team: "a senior designer",
-    deliverStep: "Senior designers present your concepts, refine them with you and hand over every file.",
+    team: "an expert designer",
+    deliverStep: "Expert designers present your concepts, refine them with you and hand over every file.",
     techTrust: false,
   },
   {
@@ -284,7 +284,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     ],
     image: "/images/consulting.jpg",
     imageAlt: "Marketing team reviewing campaign results",
-    team: "a senior marketing strategist",
+    team: "a marketing expert",
     deliverStep: "We set up tracking, launch your campaigns and report results every month.",
     techTrust: false,
   },

@@ -68,8 +68,10 @@ export function scoreHealth(answers: Answers): Result {
 /** What we'd suggest next, based on the weakest area. */
 export function nextStep(r: Result): { label: string; href: string; text: string } {
   const weakest = [...r.pillars].sort((a, b) => a.score - b.score)[0];
-  if (r.overall < 50) return { label: "Cloud Readiness Assessment", href: "/contact?service=consulting&package=Cloud%20Readiness%20Assessment", text: "Several areas need work. A senior architect reviews your setup and gives you a written, prioritised fix plan." };
-  if (weakest.id === "cost") return { label: "Free cloud cost review", href: "/free-cloud-cost-review", text: "Your biggest gap is cost control. Our free cost review shows exactly what to change and how much it saves each month." };
+  if (r.overall < 50) return { label: "Cloud Readiness Assessment", href: "/contact?service=consulting&package=Cloud%20Readiness%20Assessment", text: "Several areas need work. A cloud expert reviews your setup and gives you a written, prioritised fix plan." };
+  if (weakest.id === "security") return { label: "Security Health Check ($1,200, 5 days)", href: "/checkout?service=consulting&package=Security%20Health%20Check", text: "Your weakest area is security. Our fixed-price Security Health Check finds the risky settings and gives you a prioritised fix plan in 5 business days." };
+  if (weakest.id === "cost") return { label: "Cost Optimization Sprint ($1,500, 2 weeks)", href: "/checkout?service=consulting&package=Cost%20Optimization%20Sprint", text: "Your biggest gap is cost control. In a 2-week sprint we right-size, apply discounts and set budget alerts, with a before/after savings report. Prefer to start free? Try the free cost review." };
+  if (weakest.id === "reliability") return { label: "Disaster Recovery Setup ($3,500, 2–3 weeks)", href: "/checkout?service=consulting&package=Disaster%20Recovery%20Setup", text: "Your weakest area is reliability. We set up automated backups, a standby in a second region and a tested restore drill, at a fixed price." };
   return { label: "Managed cloud", href: "/managed-cloud", text: `Your weakest area is ${weakest.label.toLowerCase()}. Our managed cloud team fixes it and keeps it fixed with 24/7 monitoring.` };
 }
 

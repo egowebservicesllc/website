@@ -159,7 +159,7 @@ export function buildPlan(a: Answers): Plan {
 
   const nextStep =
     a.workload === "business" || a.scale === "l" || a.scale === "xl"
-      ? { label: "Cloud Readiness Assessment", href: "/contact?service=consulting", text: "A senior architect maps your systems, confirms this design and gives you a fixed migration plan and quote." }
+      ? { label: "Cloud Readiness Assessment", href: "/contact?service=consulting", text: "A cloud expert maps your systems, confirms this design and gives you a fixed migration plan and quote." }
       : { label: "Free consultation", href: "/contact?service=consulting", text: "A 30-minute call with a cloud architect to check this design against your real needs, free and with no obligation." };
 
   return { cloud, cloudReason, region: REGIONS[a.region][cloud], layers, highAvailability: ha, monthly: [lo, hi], extras, nextStep };
