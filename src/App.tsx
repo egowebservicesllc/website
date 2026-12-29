@@ -20,6 +20,7 @@ import AffiliateDashboard from '@/pages/AffiliateDashboard';
 import AffiliateAdmin from '@/pages/AffiliateAdmin';
 import CloudPlanner from '@/pages/CloudPlanner';
 import BillCheck from '@/pages/BillCheck';
+import HealthCheck from '@/pages/HealthCheck';
 import { Privacy, Terms } from '@/pages/Legal';
 import { BlogIndex, BlogPostPage } from '@/pages/Blog';
 import { SolutionsIndex, SolutionPage } from '@/pages/Solutions';
@@ -61,6 +62,7 @@ function Router() {
       <Route path="/free-cloud-cost-review" component={FreeCostReview} />
       <Route path="/design-my-cloud" component={CloudPlanner} />
       <Route path="/cloud-bill-check" component={BillCheck} />
+      <Route path="/cloud-health-check" component={HealthCheck} />
       <Route path="/free-website-check" component={FreeWebsiteCheck} />
       <Route path="/cloud-migration-checklist" component={MigrationChecklist} />
       <Route path="/lp/:slug" component={LandingPage} />
