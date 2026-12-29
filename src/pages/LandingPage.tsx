@@ -139,7 +139,7 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
               >
                 <h2 className="text-2xl font-bold text-slate-900 mb-1">Get your free quote</h2>
                 <p className="text-slate-600 mb-6 text-sm">
-                  {cap(page.team || "a senior engineer")} replies within {BUSINESS.responseTime}. No obligation.
+                  {cap(page.team || "an expert")} replies within {BUSINESS.responseTime}. No obligation.
                 </p>
                 <MailerLiteContactForm defaultService={page.serviceId} />
               </div>
@@ -303,7 +303,7 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
               {[
                 { icon: MessageSquareText, title: "Tell us what you need", desc: "Fill in the 2-minute form or book a 30-minute call." },
                 { icon: FileText, title: "Get a fixed, free quote", desc: `Within ${BUSINESS.responseTime}: scope, timeline and fixed pricing.` },
-                { icon: Rocket, title: "We deliver & support", desc: page.deliverStep || "Senior engineers build, launch and support it 24/7." },
+                { icon: Rocket, title: "We deliver & support", desc: page.deliverStep || "Experts build, launch and support it 24/7." },
               ].map((step, i) => (
                 <li key={step.title} className="relative bg-slate-50 p-8 rounded-3xl border border-slate-100">
                   <span className="absolute top-6 right-8 text-5xl font-black text-slate-300 select-none" aria-hidden="true">0{i + 1}</span>
@@ -325,7 +325,7 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
           <div className="container mx-auto px-4 md:px-6 max-w-5xl">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Rather talk it through?</h2>
-              <p className="text-lg text-slate-600 max-w-2xl mx-auto">Pick a time for a free 30-minute call with {page.team || "a senior engineer"}.</p>
+              <p className="text-lg text-slate-600 max-w-2xl mx-auto">Pick a time for a free 30-minute call with {page.team || "an expert"}.</p>
             </div>
             <CalendlyWidget />
           </div>

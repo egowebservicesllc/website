@@ -27,7 +27,7 @@ export default function Services() {
       detailsLabel: "Cloud services & pricing",
       icon: Cloud,
       title: "Cloud Consulting & Migration",
-      description: "As a Google Cloud Partner, we help businesses modernize their infrastructure and move to the cloud safely. We plan, migrate and manage workloads on Google Cloud, AWS and Microsoft Azure, with secure foundations, controlled costs and senior engineers who explain every decision in plain English.",
+      description: "As a Google Cloud Partner, we help businesses modernize their infrastructure and move to the cloud safely. We plan, migrate and manage workloads on Google Cloud, AWS and Microsoft Azure, with secure foundations, controlled costs and experts who explain every decision in plain English.",
       features: ["Google Cloud Partner: GCP Consulting & Migration", "AWS & Microsoft Azure Migration", "Managed Cloud & Cost Optimization", "Kubernetes, Security & Disaster Recovery", "CTO-as-a-Service"]
     },
     {
@@ -49,7 +49,7 @@ export default function Services() {
       detailsLabel: "Development details",
       icon: Globe,
       title: "Web & App Development",
-      description: "We build websites, web applications and mobile apps that prioritize speed, security and user experience. Whether it's a high-converting company site, a SaaS platform or an iOS and Android app, our senior developers use modern frameworks to deliver maintainable, high-performance code.",
+      description: "We build websites, web applications and mobile apps that prioritize speed, security and user experience. Whether it's a high-converting company site, a SaaS platform or an iOS and Android app, our expert developers use modern frameworks to deliver maintainable, high-performance code.",
       features: ["Custom Websites & Web Applications", "E-commerce Solutions", "iOS & Android Apps (Native or React Native)", "API Development & Integration", "App Store Submission & Maintenance"]
     },
     {
@@ -89,7 +89,7 @@ export default function Services() {
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
               We handle the technical complexity so you can focus on running your business.
-              Senior engineers, fixed prices and plain English.
+              Real experts, fixed prices and plain English.
             </p>
             <motion.div variants={fadeInUp} className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="h-14 px-8 text-lg rounded-full">

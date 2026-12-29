@@ -9,6 +9,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { FaqSection } from "@/components/FaqSection";
 import { FreeTools } from "@/components/FreeTools";
+import { CloudPackages } from "@/components/CloudPackages";
 import { PromoVideo } from "@/components/PromoVideo";
 import { BUSINESS, MARKETS, PARTNERS, GOOGLE_CLOUD_CERTIFICATIONS } from "@/lib/site";
 import { PlatformLogos } from "@/components/PlatformLogos";
@@ -153,7 +154,7 @@ export default function CloudPage({ path }: { path: string }) {
                     ))}
                   </ul>
                   <div className="px-8 pb-8 grid grid-cols-3 gap-3 text-center">
-                    {[["Senior", "engineers only"], ["Fixed", "price quotes"], ["24/7", "monitoring"]].map(([a, b]) => (
+                    {[["Cloud", "experts only"], ["Fixed", "price quotes"], ["24/7", "monitoring"]].map(([a, b]) => (
                       <div key={a} className="rounded-2xl bg-blue-50/70 border border-blue-100 py-4">
                         <div className="text-lg font-bold text-primary">{a}</div>
                         <div className="text-xs text-slate-600 font-medium">{b}</div>
@@ -284,7 +285,7 @@ export default function CloudPage({ path }: { path: string }) {
               <p className="text-lg text-slate-600">Starting prices. Your free consultation ends with a fixed quote for your exact scope.</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {pricing.packages.map((pkg) => (
+              {pricing.packages.filter((p) => p.group !== "sprint").map((pkg) => (
                 <div key={pkg.name} className={cn("relative flex flex-col p-8 rounded-3xl bg-white", pkg.recommended ? "border-2 border-primary shadow-xl" : "border border-slate-200 shadow-sm")}>
                   {pkg.recommended && (
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">
@@ -324,6 +325,9 @@ export default function CloudPage({ path }: { path: string }) {
           </div>
         </section>
       )}
+
+      {/* Fixed-price packages, buy online */}
+      <CloudPackages />
 
       {/* Which cloud? (provider pages only) */}
       {!isGoogle && CLOUD_COMPARE.some((c) => c.path === page.path) && (
@@ -386,7 +390,7 @@ export default function CloudPage({ path }: { path: string }) {
           <div className="mt-10 rounded-3xl bg-white border border-slate-200 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <p className="text-lg font-bold text-slate-900">Already in the cloud? Get a free cost review.</p>
-              <p className="text-slate-600">A senior engineer shows you where your AWS, Google Cloud or Azure bill can shrink. Free, no obligation.</p>
+              <p className="text-slate-600">An expert shows you where your AWS, Google Cloud or Azure bill can shrink. Free, no obligation.</p>
             </div>
             <Button asChild className="rounded-full h-12 px-6 shrink-0">
               <Link href="/free-cloud-cost-review">Get my free review <ArrowRight className="ml-2 w-4 h-4" /></Link>

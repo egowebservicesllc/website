@@ -103,7 +103,7 @@ export default function Home() {
               Cloud, hosting &amp; web development built for <span className="text-primary">substance, not hype.</span>
             </h1>
             <p className="text-xl md:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-              A Google Cloud Partner serving businesses worldwide. Senior engineers who migrate, host, and run your cloud, websites, and apps on Google Cloud, AWS, or Azure. No confusing jargon, just results.
+              A Google Cloud Partner serving businesses worldwide. Experts who migrate, host, and run your cloud, websites, and apps on Google Cloud, AWS, or Azure. No confusing jargon, just results.
             </p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="w-full sm:w-auto h-14 px-8 text-lg group rounded-full overflow-hidden relative">
@@ -199,7 +199,7 @@ export default function Home() {
                 Your cloud, in expert hands.
               </motion.h2>
               <motion.p variants={fadeInUp} className="text-lg text-slate-600 leading-relaxed mb-6">
-                As a Google Cloud Partner, we design, migrate and manage Google Cloud environments, and we deliver the same senior engineering on AWS and Microsoft Azure. We deploy on cloud regions around the world, close to your customers.
+                As a Google Cloud Partner, we design, migrate and manage Google Cloud environments, and we deliver the same expert care on AWS and Microsoft Azure. We deploy on cloud regions around the world, close to your customers.
               </motion.p>
               <motion.ul variants={staggerContainer} className="space-y-3 mb-8">
                 {["Cloud migration with a tested plan and rollback", "Cost optimization that lowers your monthly bill", "Help checking Google Cloud migration incentives", "24/7 monitoring and support"].map((item) => (
@@ -250,7 +250,7 @@ export default function Home() {
           >
             <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6">Everything your business needs to operate online.</h2>
             <p className="text-lg text-slate-600">
-              From cloud migration and enterprise hosting to custom web applications, we provide end-to-end digital services managed by senior engineers.
+              From cloud migration and enterprise hosting to custom web applications, we provide end-to-end digital services managed by experts.
             </p>
           </motion.div>
 
@@ -429,14 +429,14 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">A partner you can actually rely on.</h2>
                 <p className="text-lg text-slate-600 leading-relaxed mb-8">
-                  Many agencies overpromise and underdeliver. Since 2016, we've delivered 100+ projects and built our reputation with clients around the world by doing exactly what we say we will. We bring senior-level expertise to every project, ensuring your digital infrastructure is an asset, not a liability.
+                  Many agencies overpromise and underdeliver. Since 2016, we've delivered 100+ projects and built our reputation with clients around the world by doing exactly what we say we will. We bring expert-level know-how to every project, ensuring your digital infrastructure is an asset, not a liability.
                 </p>
               </motion.div>
               
               <ul className="space-y-4">
                 {[
                   "Plain English communication, no confusing jargon.",
-                  "Senior engineers and designers on every project.",
+                  "Real experts on every project.",
                   "Transparent pricing with no hidden surprises.",
                   "24/7 dedicated support when you need it most."
                 ].map((item, i) => (
@@ -483,7 +483,7 @@ export default function Home() {
             {[
               { icon: MessageSquareText, title: "Tell us what you need", desc: "Share your goals in a 2-minute form or book a 30-minute call. No technical knowledge required." },
               { icon: FileText, title: "Get a fixed, free quote", desc: `Within ${BUSINESS.responseTime} you'll receive a clear proposal with scope, timeline, and fixed pricing.` },
-              { icon: Rocket, title: "We build, launch & support", desc: "Senior engineers deliver your project and stay on to host, maintain, and support it 24/7." },
+              { icon: Rocket, title: "We build, launch & support", desc: "Experts deliver your project and stay on to host, maintain, and support it 24/7." },
             ].map((step, i) => (
               <motion.li
                 key={step.title}

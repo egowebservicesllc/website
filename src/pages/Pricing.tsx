@@ -12,6 +12,7 @@ import { ProjectEstimator } from "@/components/ProjectEstimator";
 import { cn } from "@/lib/utils";
 import { PACKAGE_SERVICES } from "@/lib/packages";
 import { HostingPlans } from "@/components/HostingPlans";
+import { CloudPackages } from "@/components/CloudPackages";
 
 /** Service pages that explain each package group in detail. */
 const SERVICE_PAGE: Record<string, string> = {
@@ -142,7 +143,7 @@ export default function Pricing() {
               {/* Packages Grid */}
               {activeService.id !== "hosting" && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {activeService.packages.map((pkg, i) => (
+                {activeService.packages.filter((p) => p.group !== "sprint").map((pkg, i) => (
                   <div
                     key={pkg.name}
                     className={cn(
@@ -203,6 +204,14 @@ export default function Pricing() {
               </div>
               )}
 
+              {activeService.id === "consulting" && (
+                <div className="mt-16">
+                  <h3 className="text-2xl font-bold text-slate-900 text-center">Fixed-price cloud packages</h3>
+                  <p className="text-slate-600 text-center mt-2">Buy online and start within one business day.</p>
+                  <CloudPackages heading={false} className="py-8 bg-transparent" />
+                </div>
+              )}
+
               <div className="mt-12 max-w-4xl mx-auto rounded-2xl bg-slate-50 border border-slate-200 px-6 py-5 grid sm:grid-cols-3 gap-4 text-sm text-slate-700">
                 <div className="flex items-start gap-2.5"><Lock className="w-5 h-5 text-primary shrink-0" /><span><strong className="text-slate-900">Secure payment.</strong> Pay by card through Stripe; we never see your card details.</span></div>
                 <div className="flex items-start gap-2.5"><FileCheck2 className="w-5 h-5 text-primary shrink-0" /><span><strong className="text-slate-900">Fixed quotes.</strong> "From" prices become a fixed quote for your scope within {BUSINESS.responseTime}.</span></div>
@@ -230,7 +239,7 @@ export default function Pricing() {
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center max-w-3xl">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">Need a custom solution?</h2>
           <p className="text-slate-300 text-lg md:text-xl mb-10 leading-relaxed">
-            Every business is unique. Contact our senior engineers to discuss your specific requirements and receive a tailored proposal.
+            Every business is unique. Contact our experts to discuss your specific requirements and receive a tailored proposal.
           </p>
           <Button asChild size="lg" className="h-14 px-10 text-lg bg-primary hover:bg-primary/90 border-none shadow-lg rounded-full hover:scale-105 transition-transform">
             <Link href="/contact">
