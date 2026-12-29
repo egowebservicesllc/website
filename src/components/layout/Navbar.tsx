@@ -30,6 +30,7 @@ const SOLUTIONS = [
   { path: "/solutions", label: "Solution Blueprints", desc: "E-commerce, fintech, healthcare & SaaS designs", icon: Layers },
   { path: "/design-my-cloud", label: "Design My Cloud", desc: "Free architecture & budget in 60 seconds", icon: Network },
   { path: "/cloud-bill-check", label: "Cloud Bill Check", desc: "See where your cloud bill can shrink", icon: PiggyBank },
+  { path: "/cloud-health-check", label: "Cloud Health Check", desc: "Score your security, cost & reliability", icon: Activity },
 ];
 const CLOUD_PATHS = [...PROVIDERS, ...SOLUTIONS].map((x) => x.path);
 
