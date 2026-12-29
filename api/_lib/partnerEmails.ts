@@ -29,6 +29,7 @@ export function partnerWelcomeEmail(o: { name: string; code: string; dashboardUr
     ["Mobile apps", "/mobile-app-development"],
     ["Branding & design", "/branding-design"],
     ["Digital marketing", "/digital-marketing"],
+    ["Free cloud health check", "/cloud-health-check"],
     ["Free cloud cost review", "/free-cloud-cost-review"],
   ];
 
