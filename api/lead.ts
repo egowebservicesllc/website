@@ -15,7 +15,7 @@
  */
 import { waitUntil } from "@vercel/functions";
 import { ENV, has, log } from "./_lib/env.js";
-import { createLeadTask, commentOnTask, taskUrl } from "./_lib/clickup.js";
+import { createLeadTask, commentOnTask, removeTag, taskUrl } from "./_lib/clickup.js";
 import { platformTag } from "./_lib/portal.js";
 import { createPaymentLink, formatMoney } from "./_lib/stripe.js";
 import { sendFromInfo, sendNotification, sendTeamCopy } from "./_lib/email.js";
@@ -27,9 +27,9 @@ import { findPackage, serviceByLabel } from "../src/lib/packages.js";
 import { detectService } from "../src/lib/detectService.js";
 import type { Lead } from "./_lib/types.js";
 import { sendFromAffiliates } from "./_lib/email.js";
-import { APPLICATION_PACKAGE, PARTNER_TAG, codeTag, findPartner, makePartnerCode, partnerLoginToken, recruitedTag } from "./_lib/affiliate.js";
+import { APPLICANT_TAG, APPLICATION_PACKAGE, DECLINED_TAG, PARTNER_TAG, codeTag, findApplication, findPartner, makePartnerCode, partnerLoginToken, recruitedTag } from "./_lib/affiliate.js";
 import { partnerFromSource } from "./_lib/clickup.js";
-import { PARTNER_PDFS, partnerWelcomeEmail } from "./_lib/partnerEmails.js";
+import { PARTNER_PDFS, partnerReceivedEmail, partnerWelcomeEmail } from "./_lib/partnerEmails.js";
 
 const hits = new Map<string, number[]>();
 function rateLimited(key: string, max: number, windowMs: number) {
@@ -246,13 +246,39 @@ async function notify(o: {
 
 async function partnerApplication(lead: Lead) {
   const existing = await findPartner(lead.email).catch(() => null);
+  if (existing || ENV.affiliateAutoApprove) return autoApprovedPartner(lead, existing);
+
+  // Manual review: the team approves or declines in /affiliates/admin.
+  const prior = await findApplication(lead.email).catch(() => null);
+  const code = prior?.code || makePartnerCode(lead.name, lead.email);
+  let task: { id: string; url: string } | null = prior ? { id: prior.task.id, url: taskUrl(prior.task.id) || "" } : null;
+  if (prior?.status === "declined") {
+    // Applied again after a decline: back in the review queue.
+    await removeTag(prior.task.id, DECLINED_TAG).catch(() => undefined);
+    await commentOnTask(prior.task.id, `🔁 Applied again after being declined:\n${lead.message.slice(0, 1500)}`);
+  } else if (!prior) {
+    try {
+      const referrer = partnerFromSource(lead.source);
+      const tags = [APPLICANT_TAG, codeTag(code), ...(referrer && referrer !== code ? [recruitedTag(referrer)] : [])];
+      task = await createLeadTask(lead, { tags, title: "Partner application" });
+    } catch (err) {
+      log("clickup_failed", { ref: lead.ref, error: String(err) });
+    }
+  }
+  log("partner_application", { ref: lead.ref, code, review: true, again: Boolean(prior) });
+  waitUntil(notifyApplication(lead, code, task, Boolean(prior)).catch((err) => log("partner_notify_failed", { ref: lead.ref, error: String(err) })));
+  return json(200, { ok: true, ref: lead.ref, review: true });
+}
+
+/** Already a partner, or AFFILIATE_AUTO_APPROVE=true: approve and send the welcome pack straight away. */
+async function autoApprovedPartner(lead: Lead, existing: Awaited<ReturnType<typeof findPartner>>) {
   const code = existing?.code || makePartnerCode(lead.name, lead.email);
   let task: { id: string; url: string } | null = existing ? { id: existing.task.id, url: taskUrl(existing.task.id) || "" } : null;
   if (!existing) {
     try {
       // Signed up through another partner's link: count it for that partner.
       const referrer = partnerFromSource(lead.source);
-      const tags = [PARTNER_TAG, codeTag(code), ...(referrer && referrer !== code ? [recruitedTag(referrer)] : [])];
+      const tags = [APPLICANT_TAG, PARTNER_TAG, codeTag(code), ...(referrer && referrer !== code ? [recruitedTag(referrer)] : [])];
       task = await createLeadTask(lead, { tags, title: "Partner application" });
     } catch (err) {
       log("clickup_failed", { ref: lead.ref, error: String(err) });
@@ -261,6 +287,39 @@ async function partnerApplication(lead: Lead) {
   log("partner_application", { ref: lead.ref, code, returning: Boolean(existing) });
   waitUntil(notifyPartner(lead, code, task, Boolean(existing)).catch((err) => log("partner_notify_failed", { ref: lead.ref, error: String(err) })));
   return json(200, { ok: true, ref: lead.ref, code });
+}
+
+/** Application received: thank the applicant, ask the team to review. */
+async function notifyApplication(lead: Lead, code: string, task: { id: string; url: string } | null, again: boolean) {
+  const mail = partnerReceivedEmail(lead.name);
+  await sendFromAffiliates(lead.email, mail.subject, mail.html, mail.text).catch(() => false);
+  const reviewUrl = `${ENV.siteUrl}/affiliates/admin`;
+  if (has.slack()) {
+    try {
+      const url = taskUrl(task?.id);
+      await postMessage(
+        [
+          { type: "section", text: { type: "mrkdwn", text: `🤝 *Partner application${again ? " (applied again)" : ""} waiting for review:* ${lead.name}${lead.company ? ` (${lead.company})` : ""} · ${lead.email}\n\n${lead.message.slice(0, 1500)}` } },
+          { type: "actions", elements: [{ type: "button", text: { type: "plain_text", text: "Review in admin" }, action_id: "open_admin", url: reviewUrl }, ...(url ? [{ type: "button", text: { type: "plain_text", text: "Open in ClickUp" }, action_id: "open_clickup", url }] : [])] },
+        ],
+        `Partner application: ${lead.name}`,
+      );
+    } catch (err) {
+      log("slack_failed", { ref: lead.ref, error: String(err) });
+    }
+  }
+  const copy = teamCopyEmail({
+    kind: "lead",
+    ref: lead.ref,
+    title: "Partner program application (needs review)",
+    clientName: lead.name,
+    clientEmail: lead.email,
+    rows: [["Name", lead.name], ["Email", lead.email], ["Company", lead.company], ["Proposed code", code], ["Source", lead.source]],
+    message: lead.message,
+    taskId: task?.id,
+    status: `Waiting for your decision. Approve or decline at ${reviewUrl} (Applications tab). The applicant got a "we've received your application" email from affiliates@.`,
+  });
+  await sendTeamCopy(copy.subject, copy.html, copy.text, lead.email);
 }
 
 async function notifyPartner(lead: Lead, code: string, task: { id: string; url: string } | null, returning: boolean) {
