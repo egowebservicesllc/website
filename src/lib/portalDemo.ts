@@ -9,7 +9,7 @@ export const isPortalDemo = () => typeof window !== "undefined" && new URLSearch
 
 const orders = [
   { id: "d1", kind: "order", title: "Starter Website", ref: "EGO-DEMO-1042", stage: 1, stageLabel: "In progress", payment: "paid", isOrder: true, created: now - 9 * day, updated: now - 1 * day },
-  { id: "d2", kind: "service", title: "Performance VPS", ref: "EGO-DEMO-1017", stage: 3, stageLabel: "Delivered", payment: "paid", isOrder: true, created: now - 40 * day, updated: now - 30 * day, platform: "cpanel" },
+  { id: "d2", kind: "service", title: "VPS Start", ref: "EGO-DEMO-1017", stage: 3, stageLabel: "Delivered", payment: "paid", isOrder: true, created: now - 40 * day, updated: now - 30 * day, platform: "cpanel" },
   { id: "d3", kind: "ticket", title: "Add a new email account", ref: "SUP-DEMO-208", stage: 3, stageLabel: "Resolved", payment: null, isOrder: false, created: now - 6 * day, updated: now - 5 * day, ticket: { category: "Email", priority: "Normal", serviceId: "d2" } },
 ];
 
@@ -39,7 +39,7 @@ const orderDetail = {
 
 const services = [
   {
-    id: "d2", title: "Performance VPS", ref: "EGO-DEMO-1017", platform: "cpanel", status: "Active", created: now - 40 * day,
+    id: "d2", title: "VPS Start", ref: "EGO-DEMO-1017", platform: "cpanel", status: "Active", created: now - 40 * day,
     billing: { subscription: "demo", amount: "$45.00 / month", renews: now + 20 * day, endsAt: null, status: "active" },
     details: { items: [{ label: "Server", value: "vps-demo.egowebservices.com" }, { label: "Control panel", value: "cPanel / WHM" }, { label: "Password", value: "Shown to signed-in clients only", hidden: true }], notes: [], updated: now - 30 * day },
   },
@@ -48,7 +48,7 @@ const services = [
 const documents = [
   { id: "f1", name: "homepage-design-v1.pdf", size: 1_840_000, date: now - 3 * day, from: "team", taskId: "d1", taskTitle: "Starter Website", kind: "order" },
   { id: "f2", name: "brand-colors-and-logo.zip", size: 3_200_000, date: now - 7 * day, from: "you", taskId: "d1", taskTitle: "Starter Website", kind: "order" },
-  { id: "f3", name: "invoice-EGO-DEMO-1017.pdf", size: 92_000, date: now - 40 * day, from: "team", taskId: "d2", taskTitle: "Performance VPS", kind: "service" },
+  { id: "f3", name: "invoice-EGO-DEMO-1017.pdf", size: 92_000, date: now - 40 * day, from: "team", taskId: "d2", taskTitle: "VPS Start", kind: "service" },
 ];
 
 /** Answers the portal's API calls in demo mode. Anything that would change data is refused politely. */

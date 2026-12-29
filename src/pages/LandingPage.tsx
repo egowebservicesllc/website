@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { SERVICES as PRICING } from "@/pages/Pricing";
 import NotFound from "@/pages/not-found";
 import { COMMISSIONS, rateText } from "@/lib/affiliates";
+import { HostingPlans } from "@/components/HostingPlans";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -222,8 +223,17 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
           </section>
         )}
 
+        {/* Hosting: Shared / VPS / Dedicated plans with full specs */}
+        {page.serviceId === "hosting" && (
+          <section id="plans" className="py-20 bg-slate-50 border-y border-slate-200 scroll-mt-20">
+            <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+              <HostingPlans onQuote={pickPackage} />
+            </div>
+          </section>
+        )}
+
         {/* Packages */}
-        {packages.length > 0 && (
+        {page.serviceId !== "hosting" && packages.length > 0 && (
           <section className="py-20 bg-slate-50 border-y border-slate-200">
             <div className="container mx-auto px-4 md:px-6 max-w-6xl">
               <div className="text-center max-w-2xl mx-auto mb-12">

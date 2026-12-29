@@ -4,7 +4,9 @@ import { Check, Lock, ShieldCheck, ArrowRight, AlertCircle, CreditCard, Loader2 
 import { Seo } from "@/components/Seo";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { ORDER_FIELDS, findCheckoutPackage, priceLabel } from "@/lib/checkout";
+import { ORDER_FIELDS, checkoutAmount, findCheckoutPackage, priceLabel, type Billing } from "@/lib/checkout";
+import { HOSTING_INCLUDED } from "@/lib/packages";
+import { cn } from "@/lib/utils";
 import { attributionSummary } from "@/lib/ads";
 import { track } from "@/lib/track";
 import { BUSINESS } from "@/lib/site";
@@ -19,9 +21,11 @@ const input =
 export default function Checkout() {
   // Read the query after mount: the page is prerendered as an empty shell.
   const [q, setQ] = useState<{ service: string; package: string; canceled: boolean } | null>(null);
+  const [billing, setBilling] = useState<Billing>("month");
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     setQ({ service: p.get("service") || "", package: p.get("package") || "", canceled: p.get("canceled") === "1" });
+    if (p.get("billing") === "year") setBilling("year");
   }, []);
   const found = useMemo(() => (q ? findCheckoutPackage(q.service, q.package) : null), [q]);
 
@@ -35,6 +39,9 @@ export default function Checkout() {
     if (found) track("begin_checkout", { service: found.service.id, package: found.pkg.name });
   }, [found]);
 
+  const canYearly = Boolean(found?.pkg.yearly && found.pkg.checkout?.mode === "subscription");
+  const amount = found?.pkg.checkout ? checkoutAmount(found.pkg, canYearly ? billing : "month") : null;
+
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = async (e: React.FormEvent) => {
@@ -46,7 +53,7 @@ export default function Checkout() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, service: found.service.id, package: found.pkg.name, details, terms, source: attributionSummary() }),
+        body: JSON.stringify({ ...form, service: found.service.id, package: found.pkg.name, billing: canYearly ? billing : "month", details, terms, source: attributionSummary() }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 503) {
@@ -57,7 +64,7 @@ export default function Checkout() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: form.name, email: form.email, company: form.company, phone: form.phone, country: form.country,
-            message: [`Order request: ${found.pkg.name} (${priceLabel(found.pkg)})`, ...extra, form.notes].filter(Boolean).join("\n"),
+            message: [`Order request: ${found.pkg.name} (${priceLabel(found.pkg, canYearly ? billing : "month")})`, ...extra, form.notes].filter(Boolean).join("\n"),
             services: [found.service.title], serviceId: found.service.id, package: found.pkg.name, source: attributionSummary(), page: "/checkout",
           }),
         }).catch(() => {});
@@ -158,10 +165,22 @@ export default function Checkout() {
                   <div className="bg-white rounded-3xl border-2 border-primary/20 shadow-sm p-6">
                     <p className="text-sm font-semibold text-slate-500 mb-1">{found.service.title}</p>
                     <h2 className="text-2xl font-bold text-slate-900">{found.pkg.name}</h2>
-                    <p className="mt-3 text-4xl font-extrabold text-primary">{priceLabel(found.pkg)}</p>
-                    <p className="text-sm text-slate-500 mt-1">{found.pkg.checkout?.mode === "subscription" ? "Billed monthly. Cancel any time from your client portal." : "One-time payment."}</p>
+                    {canYearly && (
+                      <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label="Billing period">
+                        {(["month", "year"] as const).map((b) => (
+                          <button key={b} type="button" onClick={() => setBilling(b)} aria-pressed={billing === b}
+                            className={cn("rounded-lg py-2 text-sm font-semibold", billing === b ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900")}>
+                            {b === "month" ? "Monthly" : "Yearly · 2 months free"}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <p className="mt-3 text-4xl font-extrabold text-primary">{priceLabel(found.pkg, canYearly ? billing : "month")}</p>
+                    <p className="text-sm text-slate-500 mt-1">
+                      {found.pkg.checkout?.mode !== "subscription" ? "One-time payment." : amount?.yearly ? `Billed yearly (you save $${((found.pkg.checkout.amountCents * 2) / 100).toLocaleString("en-US")}). Cancel renewal any time from your client portal.` : "Billed monthly. Cancel any time from your client portal."}
+                    </p>
                     <ul className="mt-6 space-y-3">
-                      {found.pkg.features.map((f) => (
+                      {[...found.pkg.features, ...(found.service.id === "hosting" ? HOSTING_INCLUDED.slice(0, 4) : [])].map((f) => (
                         <li key={f} className="flex items-start gap-3 text-slate-700"><Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />{f}</li>
                       ))}
                     </ul>

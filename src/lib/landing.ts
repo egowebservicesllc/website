@@ -137,8 +137,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     ],
     faq: [
       { q: "Can you move my existing website?", a: "Yes. Tell us where it's hosted now and we'll include the migration in your quote." },
-      { q: "What's the difference between the plans?", a: "Basic hosting suits small sites, Performance VPS gives you dedicated resources and root access, Dedicated Server gives you private hardware, and Custom Cloud covers multi-region and Kubernetes setups." },
-      { q: "Which control panel do I get?", a: "Basic Hosting comes with cPanel. Performance VPS and Dedicated Server plans come with your choice of cPanel/WHM or Plesk." },
+      { q: "What's the difference between Shared, VPS and Dedicated?", a: "Shared hosting (from $9/mo) suits business websites, blogs and small shops. A VPS (from $45/mo) gives you guaranteed CPU and RAM plus root access for busier sites and apps. A dedicated server (from $150/mo) is a whole physical machine for maximum performance and privacy. Each range has three plans and a custom option." },
+      { q: "Can I pay yearly?", a: "Yes. Every plan can be paid monthly or yearly. Yearly costs 10 months' price, so you get 2 months free." },
+      { q: "Where are your servers?", a: "You choose the data center at checkout: United States, Europe or the Middle East (Gulf). We'll recommend the closest one to your customers if you're not sure." },
+      { q: "Which control panel do I get?", a: "Shared plans come with cPanel. VPS and Dedicated plans come with your choice of cPanel/WHM or Plesk, or no panel with full root/SSH access." },
+      { q: "Can I upgrade later?", a: "Yes. Move up a plan, or from shared to VPS or dedicated, at any time. We handle the move for you." },
       { q: "Is business email included?", a: "Yes. Every hosting plan includes email accounts on your own domain, so you don't need a separate email provider." },
       ...commonFaq,
     ],

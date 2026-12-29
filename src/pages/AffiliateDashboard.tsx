@@ -34,7 +34,7 @@ const DEMO: Me = {
   referrals: [
     { id: "1", date: "2026-11-18", client: "N***** L******", service: "Cloud Consulting & Migration", pkg: "Cloud Migration", value: 7200, recurring: false, commission: 936, status: "Paid", country: "United Kingdom" },
     { id: "2", date: "2026-11-12", client: "B**** D*****", service: "Web Development", pkg: "Starter Website", value: 1500, recurring: false, commission: 225, status: "Quoted", country: "United Arab Emirates" },
-    { id: "3", date: "2026-11-09", client: "Q***** F****", service: "Managed Hosting", pkg: "Performance VPS", value: 45, recurring: true, commission: 178.2, status: "Paid", country: "Saudi Arabia" },
+    { id: "3", date: "2026-11-09", client: "Q***** F****", service: "Managed Hosting", pkg: "VPS Start", value: 45, recurring: true, commission: 178.2, status: "Paid", country: "Saudi Arabia" },
     { id: "4", date: "2026-11-02", client: "A*** S*****", service: "Branding & Design", pkg: "Custom Corporate", value: null, recurring: false, commission: null, status: "Lead", country: "United States" },
     { id: "5", date: "2026-10-21", client: "T***** A******", service: "Digital Marketing", pkg: "Social Starter", value: 1200, recurring: true, commission: 720, status: "Approved", country: "Canada" },
     { id: "6", date: "2026-09-25", client: "M**** R*****", service: "Web Development", pkg: "E-commerce Platform", value: 9100, recurring: false, commission: 1092, status: "Paid out", country: "Egypt" },

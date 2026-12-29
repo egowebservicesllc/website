@@ -11,7 +11,7 @@ import { postMessage } from "./_lib/slack.js";
 import { sendTeamCopy } from "./_lib/email.js";
 import { teamCopyEmail } from "./_lib/templates.js";
 import { clientIp, json, platformTag, rateLimited, sameOrigin } from "./_lib/portal.js";
-import { ORDER_FIELDS, findCheckoutPackage } from "../src/lib/checkout.js";
+import { ORDER_FIELDS, checkoutAmount, findCheckoutPackage } from "../src/lib/checkout.js";
 import type { Lead } from "./_lib/types.js";
 
 const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -40,6 +40,7 @@ export async function POST(request: Request) {
   if (!found) return json(400, { ok: false, error: "This package can't be bought online. Please request a quote instead." });
   const { service, pkg } = found;
   const checkout = pkg.checkout!;
+  const billing = checkoutAmount(pkg, str(b.billing, 10) === "year" ? "year" : "month");
 
   const name = str(b.name, 120);
   const email = str(b.email, 200).toLowerCase();
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
   }
   const notes = str(b.notes, 3000);
 
-  const price = `${formatMoney(checkout.amountCents)}${checkout.mode === "subscription" ? "/month" : ""}`;
+  const price = `${formatMoney(billing.amountCents)}${checkout.mode === "subscription" ? `/${billing.interval}` : ""}`;
   const ref = makeRef();
   const lead: Lead = {
     ref,
@@ -91,13 +92,13 @@ export async function POST(request: Request) {
       ref,
       email,
       productName: `EGO Web Services: ${service.title}, ${pkg.name}`,
-      amountCents: checkout.amountCents,
+      amountCents: billing.amountCents,
       mode: checkout.mode,
-      interval: checkout.interval,
-      lookupKey: `ego_${slug(service.id)}_${slug(pkg.name)}`,
+      interval: checkout.mode === "subscription" ? billing.interval : undefined,
+      lookupKey: `ego_${slug(service.id)}_${slug(pkg.name)}${billing.yearly ? "_yearly" : ""}`,
       clickupTaskId: task?.id,
       successUrl: `${ENV.siteUrl}/thank-you?paid=1&ref=${encodeURIComponent(ref)}`,
-      cancelUrl: `${ENV.siteUrl}/checkout?service=${encodeURIComponent(service.id)}&package=${encodeURIComponent(pkg.name)}&canceled=1`,
+      cancelUrl: `${ENV.siteUrl}/checkout?service=${encodeURIComponent(service.id)}&package=${encodeURIComponent(pkg.name)}${billing.yearly ? "&billing=year" : ""}&canceled=1`,
     });
   } catch (err) {
     log("stripe_checkout_failed", { ref, error: String(err) });

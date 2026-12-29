@@ -37,9 +37,9 @@ export const SERVICE_MENU: ServiceCategory[] = [
     short: "Fast, secure and monitored 24/7",
     page: "/hosting",
     types: [
-      { anchor: "shared-hosting", label: "Shared Hosting", desc: "Affordable, managed hosting for small sites and blogs.", price: "From $9/mo", serviceId: "hosting", pkg: "Basic Hosting", page: "/hosting#pkg-basic-hosting" },
-      { anchor: "vps-hosting", label: "VPS Hosting", desc: "Dedicated resources and root access for growing apps.", price: "From $45/mo", serviceId: "hosting", pkg: "Performance VPS", page: "/hosting#pkg-performance-vps" },
-      { anchor: "dedicated-servers", label: "Dedicated Servers", desc: "Private hardware for maximum performance and security.", price: "From $150/mo", serviceId: "hosting", pkg: "Dedicated Server", page: "/hosting#pkg-dedicated-server" },
+      { anchor: "shared-hosting", label: "Shared Hosting", desc: "Affordable, managed hosting for small sites and blogs.", price: "From $9/mo", serviceId: "hosting", pkg: "Shared Starter", page: "/hosting#shared-hosting" },
+      { anchor: "vps-hosting", label: "VPS Hosting", desc: "Dedicated resources and root access for growing apps.", price: "From $45/mo", serviceId: "hosting", pkg: "VPS Start", page: "/hosting#vps-hosting" },
+      { anchor: "dedicated-servers", label: "Dedicated Servers", desc: "Private hardware for maximum performance and security.", price: "From $150/mo", serviceId: "hosting", pkg: "Dedicated Entry", page: "/hosting#dedicated-servers" },
       { anchor: "cloud-hosting", label: "Cloud Hosting", desc: "Scalable hosting on Google Cloud, AWS or Azure.", price: "Custom quote", serviceId: "hosting", href: "/managed-cloud", page: "/managed-cloud" },
     ],
   },

@@ -12,8 +12,15 @@ export interface PackageCheckout {
   amountCents: number;
   interval?: "month" | "year";
 }
+export type HostingGroup = "shared" | "vps" | "dedicated" | "cloud";
 export interface Package {
   name: string;
+  /** Hosting only: which plan family the package belongs to. */
+  group?: HostingGroup;
+  /** Full spec sheet rows, [label, value]. */
+  specs?: [string, string][];
+  /** Subscription can also be paid yearly (10 x monthly: 2 months free). */
+  yearly?: boolean;
   price: string;
   billing: string;
   features: string[];
@@ -42,12 +49,34 @@ export const PACKAGE_SERVICES: PackageService[] = [
   {
     id: 'hosting',
     title: 'Enterprise Hosting',
-    description: 'High-performance infrastructure including Shared, VPS, Dedicated, and Cloud solutions optimized for your business.',
+    description: 'Managed Shared, VPS and Dedicated hosting in the United States, Europe and the Middle East, monitored 24/7 by senior engineers.',
     packages: [
-      { name: 'Basic Hosting', price: '$9', billing: '/mo', checkout: { mode: 'subscription', amountCents: 900, interval: 'month' }, features: ['cPanel Control Panel', 'Business Email Included', 'Free SSL & Backups', 'One-Click Installer', '10GB SSD Storage'] },
-      { name: 'Performance VPS', price: '$45', billing: '/mo', checkout: { mode: 'subscription', amountCents: 4500, interval: 'month' }, features: ['cPanel/WHM or Plesk', 'Business Email Included', 'Dedicated Resources', 'Full Root Access', 'Scalable CPU/RAM', '50GB NVMe Storage'], recommended: true },
-      { name: 'Dedicated Server', price: '$150', billing: '/mo', checkout: { mode: 'subscription', amountCents: 15000, interval: 'month' }, features: ['cPanel/WHM or Plesk', 'Business Email Included', 'Private Hardware', 'Maximum Security', 'Custom Configurable', '1Gbps Network'] },
-      { name: 'Custom Cloud', price: 'Custom', billing: '', features: ['Google Cloud, AWS or Azure', 'Multi-region Clusters', 'Elastic Scaling', 'Managed Kubernetes'] }
+      // Shared hosting (cPanel)
+      { name: 'Shared Starter', group: 'shared', price: '$9', billing: '/mo', yearly: true, checkout: { mode: 'subscription', amountCents: 900, interval: 'month' }, features: ['1 website', '10GB NVMe storage', '5 email accounts', 'Free SSL & weekly backups'],
+        specs: [['Websites', '1'], ['NVMe storage', '10GB'], ['Email accounts', '5'], ['Bandwidth', '100GB / month'], ['Databases', '2 MySQL'], ['Backups', 'Weekly, kept 4 weeks'], ['Control panel', 'cPanel'], ['Staging site', '—'], ['Support', '24/7 tickets']] },
+      { name: 'Shared Business', group: 'shared', price: '$19', billing: '/mo', yearly: true, recommended: true, checkout: { mode: 'subscription', amountCents: 1900, interval: 'month' }, features: ['5 websites', '50GB NVMe storage', '25 email accounts', 'Daily backups & staging site'],
+        specs: [['Websites', '5'], ['NVMe storage', '50GB'], ['Email accounts', '25'], ['Bandwidth', '500GB / month'], ['Databases', '10 MySQL'], ['Backups', 'Daily, kept 14 days'], ['Control panel', 'cPanel'], ['Staging site', 'Included'], ['Support', '24/7 tickets & chat']] },
+      { name: 'Shared Pro', group: 'shared', price: '$35', billing: '/mo', yearly: true, checkout: { mode: 'subscription', amountCents: 3500, interval: 'month' }, features: ['20 websites', '100GB NVMe storage', '100 email accounts', 'Daily backups & priority support'],
+        specs: [['Websites', '20'], ['NVMe storage', '100GB'], ['Email accounts', '100'], ['Bandwidth', '1TB / month'], ['Databases', 'Unlimited MySQL'], ['Backups', 'Daily, kept 30 days'], ['Control panel', 'cPanel'], ['Staging site', 'Included'], ['Support', 'Priority 24/7 support']] },
+      { name: 'Shared Custom', group: 'shared', price: 'Custom', billing: '', features: ['More sites, storage or email', 'Reseller hosting with WHM', 'Agency & multi-client setups', 'Tailored to your needs'] },
+      // VPS (managed)
+      { name: 'VPS Start', group: 'vps', price: '$45', billing: '/mo', yearly: true, checkout: { mode: 'subscription', amountCents: 4500, interval: 'month' }, features: ['2 vCPU · 4GB RAM', '80GB NVMe storage', '3TB traffic', 'cPanel/WHM or Plesk, root access'],
+        specs: [['vCPU', '2 cores'], ['RAM', '4GB'], ['NVMe storage', '80GB'], ['Traffic', '3TB / month'], ['IPv4 address', '1 dedicated'], ['Control panel', 'cPanel/WHM or Plesk'], ['Root / SSH access', 'Yes'], ['Backups', 'Daily snapshots, kept 7 days'], ['Management', 'Fully managed']] },
+      { name: 'VPS Growth', group: 'vps', price: '$89', billing: '/mo', yearly: true, recommended: true, checkout: { mode: 'subscription', amountCents: 8900, interval: 'month' }, features: ['4 vCPU · 8GB RAM', '160GB NVMe storage', '5TB traffic', 'cPanel/WHM or Plesk, root access'],
+        specs: [['vCPU', '4 cores'], ['RAM', '8GB'], ['NVMe storage', '160GB'], ['Traffic', '5TB / month'], ['IPv4 address', '1 dedicated'], ['Control panel', 'cPanel/WHM or Plesk'], ['Root / SSH access', 'Yes'], ['Backups', 'Daily snapshots, kept 14 days'], ['Management', 'Fully managed']] },
+      { name: 'VPS Scale', group: 'vps', price: '$169', billing: '/mo', yearly: true, checkout: { mode: 'subscription', amountCents: 16900, interval: 'month' }, features: ['8 vCPU · 16GB RAM', '320GB NVMe storage', '8TB traffic', 'cPanel/WHM or Plesk, root access'],
+        specs: [['vCPU', '8 cores'], ['RAM', '16GB'], ['NVMe storage', '320GB'], ['Traffic', '8TB / month'], ['IPv4 address', '1 dedicated'], ['Control panel', 'cPanel/WHM or Plesk'], ['Root / SSH access', 'Yes'], ['Backups', 'Daily snapshots, kept 30 days'], ['Management', 'Fully managed, priority support']] },
+      { name: 'VPS Custom', group: 'vps', price: 'Custom', billing: '', features: ['Any CPU, RAM and storage mix', 'Extra IPs & private networking', 'Load-balanced VPS clusters', 'Windows Server on request'] },
+      // Dedicated servers (managed)
+      { name: 'Dedicated Entry', group: 'dedicated', price: '$150', billing: '/mo', yearly: true, checkout: { mode: 'subscription', amountCents: 15000, interval: 'month' }, features: ['6-core Intel Xeon', '32GB RAM', '2 x 512GB NVMe (RAID 1)', '1Gbps port'],
+        specs: [['Processor', '6-core Intel Xeon'], ['RAM', '32GB'], ['Storage', '2 x 512GB NVMe, RAID 1'], ['Network port', '1Gbps'], ['Traffic', '10TB / month'], ['IPv4 addresses', '1 (more on request)'], ['Control panel', 'cPanel/WHM or Plesk'], ['Remote management', 'IPMI / KVM console'], ['Setup', 'Typically 24–72 hours']] },
+      { name: 'Dedicated Pro', group: 'dedicated', price: '$279', billing: '/mo', yearly: true, recommended: true, checkout: { mode: 'subscription', amountCents: 27900, interval: 'month' }, features: ['8-core AMD EPYC', '64GB ECC RAM', '2 x 1TB NVMe (RAID 1)', '1Gbps port'],
+        specs: [['Processor', '8-core AMD EPYC'], ['RAM', '64GB ECC'], ['Storage', '2 x 1TB NVMe, RAID 1'], ['Network port', '1Gbps'], ['Traffic', '20TB / month'], ['IPv4 addresses', '1 (more on request)'], ['Control panel', 'cPanel/WHM or Plesk'], ['Remote management', 'IPMI / KVM console'], ['Setup', 'Typically 24–72 hours']] },
+      { name: 'Dedicated Enterprise', group: 'dedicated', price: '$499', billing: '/mo', yearly: true, checkout: { mode: 'subscription', amountCents: 49900, interval: 'month' }, features: ['16-core AMD EPYC', '128GB ECC RAM', '2 x 2TB NVMe (RAID 1)', '10Gbps port'],
+        specs: [['Processor', '16-core AMD EPYC'], ['RAM', '128GB ECC'], ['Storage', '2 x 2TB NVMe, RAID 1'], ['Network port', '10Gbps'], ['Traffic', '30TB / month'], ['IPv4 addresses', '1 (more on request)'], ['Control panel', 'cPanel/WHM or Plesk'], ['Remote management', 'IPMI / KVM console'], ['Setup', 'Typically 24–72 hours']] },
+      { name: 'Dedicated Custom', group: 'dedicated', price: 'Custom', billing: '', features: ['Choose CPU, RAM, disks & RAID', 'GPU servers on request', 'Private racks & clusters', 'Hardware firewalls'] },
+      // Cloud
+      { name: 'Custom Cloud', group: 'cloud', price: 'Custom', billing: '', features: ['Google Cloud, AWS or Azure', 'Multi-region Clusters', 'Elastic Scaling', 'Managed Kubernetes'] }
     ]
   },
   {
@@ -114,3 +143,20 @@ const GC_FEATURE: Record<string, string> = {
   "Recommended Target Platform": "Target Google Cloud Architecture",
 };
 export const googleCloudFeature = (f: string) => GC_FEATURE[f] ?? f;
+
+/** Hosting plan families, in the order they're shown. */
+export const HOSTING_GROUPS: { id: Exclude<HostingGroup, "cloud">; label: string; anchor: string; tagline: string }[] = [
+  { id: "shared", label: "Shared Hosting", anchor: "shared-hosting", tagline: "Managed cPanel hosting for business websites, blogs and small shops." },
+  { id: "vps", label: "VPS Hosting", anchor: "vps-hosting", tagline: "Guaranteed CPU and RAM with root access, fully managed for you." },
+  { id: "dedicated", label: "Dedicated Servers", anchor: "dedicated-servers", tagline: "A whole physical server for maximum performance, privacy and control." },
+];
+
+/** Features every hosting plan includes. */
+export const HOSTING_INCLUDED = ["Free SSL certificates", "DDoS protection", "24/7 monitoring", "Free migration from your current host", "Business email on your domain"];
+
+/** Data center regions clients can choose at checkout. */
+export const HOSTING_LOCATIONS = ["United States", "Europe", "Middle East (Gulf)"];
+
+/** Yearly price: 10 x monthly (2 months free). */
+export const YEARLY_MONTHS = 10;
+export const yearlyCents = (p: Package) => (p.checkout ? p.checkout.amountCents * YEARLY_MONTHS : 0);
