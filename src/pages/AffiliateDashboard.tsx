@@ -390,14 +390,18 @@ function Payouts({ me }: { me: Me }) {
 function Resources({ code }: { code: string }) {
   const { copied, copy } = useCopy();
   const [busy, setBusy] = useState<string | null>(null);
-  const snippets = COMMISSIONS.map((c) => {
+  const extraSnippets = [
+    { key: "health", title: "Free cloud health check", text: `Running on Google Cloud, AWS or Azure? This free 3-minute health check scores your security, reliability and costs and gives you a fix list. No sign-up needed. (I may earn a referral fee if you work with them.) ${buildLink("/cloud-health-check", code)}` },
+    { key: "hosting-yearly", title: "Hosting: 2 months free", text: `Looking for reliable hosting? EGO Web Services has managed shared hosting from $9/mo, VPS from $45/mo and dedicated servers from $150/mo in the US, Europe and the Middle East, with free migration. Pay yearly and get 2 months free. (I may earn a referral fee.) ${buildLink("/hosting", code)}` },
+  ];
+  const snippets = [...COMMISSIONS.map((c) => {
     const target = LINK_TARGETS.find((t) => t.label.toLowerCase().includes(c.short.toLowerCase()))?.path || "/services";
     return {
       key: c.serviceId,
       title: c.label,
       text: `If you need help with ${c.short === "Apps" ? "a mobile app" : c.label.toLowerCase()}, I recommend EGO Web Services. They're a Google Cloud Partner in business since 2016, they give fixed quotes within one business day, and they've been great to work with. (I may earn a referral fee.) ${buildLink(target, code)}`,
     };
-  });
+  }), ...extraSnippets];
 
   return (
     <div className="grid gap-8">
@@ -481,7 +485,8 @@ function Resources({ code }: { code: string }) {
         <p className="font-semibold text-slate-900 mb-2">Tips that work</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Introduce clients by email and copy affiliates@egowebservices.com. Warm introductions close far more often than links alone.</li>
-          <li>Link to the free cloud cost review or free website check: easy first steps that turn into projects.</li>
+          <li>Link to a free tool (cloud health check, Design my cloud, cloud bill check, free website check): easy first steps that turn into projects.</li>
+          <li>For hosting, link straight to a range (VPS plans, Dedicated servers) and mention yearly billing gets 2 months free.</li>
           <li>Say that you may earn a referral fee. It builds trust and is required in many countries.</li>
         </ul>
       </div>
