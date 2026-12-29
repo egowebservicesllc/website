@@ -18,6 +18,8 @@ import Portal from '@/pages/Portal';
 import Affiliates from '@/pages/Affiliates';
 import AffiliateDashboard from '@/pages/AffiliateDashboard';
 import AffiliateAdmin from '@/pages/AffiliateAdmin';
+import CloudPlanner from '@/pages/CloudPlanner';
+import BillCheck from '@/pages/BillCheck';
 import { Privacy, Terms } from '@/pages/Legal';
 import { BlogIndex, BlogPostPage } from '@/pages/Blog';
 import { SolutionsIndex, SolutionPage } from '@/pages/Solutions';
@@ -57,6 +59,8 @@ function Router() {
       <Route path="/solutions" component={SolutionsIndex} />
       <Route path="/solutions/:slug" component={SolutionPage} />
       <Route path="/free-cloud-cost-review" component={FreeCostReview} />
+      <Route path="/design-my-cloud" component={CloudPlanner} />
+      <Route path="/cloud-bill-check" component={BillCheck} />
       <Route path="/free-website-check" component={FreeWebsiteCheck} />
       <Route path="/cloud-migration-checklist" component={MigrationChecklist} />
       <Route path="/lp/:slug" component={LandingPage} />

@@ -22,6 +22,7 @@ import { adsConversion } from "@/lib/ads";
 import { cn } from "@/lib/utils";
 import { SERVICES as PRICING } from "@/pages/Pricing";
 import NotFound from "@/pages/not-found";
+import { COMMISSIONS, rateText } from "@/lib/affiliates";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -319,6 +320,19 @@ export function ServiceLanding({ page, site = false }: { page: LandingPageConfig
             <CalendlyWidget />
           </div>
         </section>
+
+        {/* Partner program: earn by referring this service (site pages only, not ad landing pages) */}
+        {site && COMMISSIONS.find((c) => c.serviceId === page.serviceId) && (
+          <section className="py-10 bg-white border-t border-slate-200">
+            <div className="container mx-auto px-4 md:px-6 max-w-5xl flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-3xl bg-blue-50 border border-blue-100 p-6 md:p-8">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-widest text-primary">EGO Partner Program</p>
+                <p className="text-lg font-bold text-slate-900 mt-1">Know a business that needs this? Refer them and earn {rateText(COMMISSIONS.find((c) => c.serviceId === page.serviceId)!)}.</p>
+              </div>
+              <Link href="/affiliates#services" className="shrink-0 inline-flex items-center justify-center rounded-full bg-primary text-white font-semibold px-6 h-12 hover:bg-primary/90">Become a partner</Link>
+            </div>
+          </section>
+        )}
 
         {/* Final CTA */}
         <section className="py-20 bg-primary text-white text-center">

@@ -7,6 +7,7 @@ import { BUSINESS } from "@/lib/site";
 import { attributionSummary } from "@/lib/ads";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
+import { PACKAGE_SERVICES } from "@/lib/packages";
 import {
   COMMISSIONS, COOKIE_DAYS, LEVELS, MIN_PAYOUT, RULES, commissionFor, levelFor, money, pricedPackages, rateText,
   type CommissionRule,
@@ -14,6 +15,16 @@ import {
 
 const field = "w-full h-12 rounded-xl border border-slate-200 bg-white px-4 text-[15px] text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary";
 const label = "block text-sm font-medium text-slate-900 mb-1.5";
+
+/** Where each service lives on the site, for the "services you can promote" cards. */
+const SERVICE_PAGES: Record<string, string> = {
+  consulting: "/cloud-migration",
+  hosting: "/hosting",
+  "web-dev": "/web-development",
+  mobile: "/mobile-app-development",
+  branding: "/branding-design",
+  marketing: "/digital-marketing",
+};
 
 function exampleFor(rule: CommissionRule) {
   const pk = pricedPackages(rule.serviceId);
@@ -111,12 +122,20 @@ function ApplyForm() {
     return (
       <div className="rounded-3xl bg-green-50 border border-green-200 p-8 text-center" role="status">
         <CheckCircle2 className="w-12 h-12 mx-auto mb-4 text-green-600" />
-        <p className="text-xl font-bold text-slate-900">Welcome to the EGO Partner Program!</p>
-        {code && (
-          <p className="mt-4 text-slate-700">Your referral code: <span className="font-mono font-bold text-slate-900 bg-white border border-green-200 rounded-lg px-2 py-1">{code}</span></p>
+        {code ? (
+          <>
+            <p className="text-xl font-bold text-slate-900">Welcome to the EGO Partner Program!</p>
+            <p className="mt-4 text-slate-700">Your referral code: <span className="font-mono font-bold text-slate-900 bg-white border border-green-200 rounded-lg px-2 py-1">{code}</span></p>
+            <p className="mt-4 text-slate-700">We've emailed your welcome pack from affiliates@egowebservices.com: your links, a one-click sign-in to your dashboard, the commission plan and the quick guide. Check your spam folder if it isn't there in a few minutes.</p>
+            <Link href="/affiliates/dashboard" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary text-white font-semibold px-6 h-12 hover:bg-primary/90">Go to the partner dashboard <ArrowRight className="w-4 h-4" /></Link>
+          </>
+        ) : (
+          <>
+            <p className="text-xl font-bold text-slate-900">Thanks, your application is in!</p>
+            <p className="mt-4 text-slate-700">Our partner team reviews every application and replies within 2 business days from affiliates@egowebservices.com. If you're approved, you'll get your referral code, dashboard sign-in and the full partner kit by email.</p>
+            <p className="mt-3 text-sm text-slate-500">Check your spam folder if our confirmation email isn't there in a few minutes.</p>
+          </>
         )}
-        <p className="mt-4 text-slate-700">We've emailed your welcome pack from affiliates@egowebservices.com: your links, a one-click sign-in to your dashboard, the commission plan and the quick guide. Check your spam folder if it isn't there in a few minutes.</p>
-        <Link href="/affiliates/dashboard" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary text-white font-semibold px-6 h-12 hover:bg-primary/90">Go to the partner dashboard <ArrowRight className="w-4 h-4" /></Link>
       </div>
     );
   }
@@ -166,7 +185,7 @@ function ApplyForm() {
           {state === "sending" ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />} Apply to become a partner
         </button>
         {state === "error" && <p className="mt-3 text-sm text-red-600" role="alert">Something went wrong. Please email us at <a className="underline" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.</p>}
-        <p className="mt-3 text-xs text-slate-500">Free to join and approved instantly. By applying you agree to the <a href="/api/partner-kit?doc=plan" target="_blank" rel="noopener" className="underline">program terms</a>.</p>
+        <p className="mt-3 text-xs text-slate-500">Free to join. We review every application within 2 business days. By applying you agree to the <a href="/api/partner-kit?doc=plan" target="_blank" rel="noopener" className="underline">program terms</a>.</p>
       </div>
     </form>
   );
@@ -217,7 +236,7 @@ export default function Affiliates() {
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-10 text-center">How it works</h2>
           <ol className="grid md:grid-cols-4 gap-6">
             {[
-              { t: "Apply", d: "Tell us how you'd promote us. You're approved instantly and get your welcome pack by email." },
+              { t: "Apply", d: "Tell us how you'd promote us. We review every application within 2 business days and email your welcome pack once you're approved." },
               { t: "Share your links", d: "Get links for any page on our site from your partner dashboard." },
               { t: "We do the selling", d: "Our team quotes, delivers and supports the client. You stay in the loop." },
               { t: "Get paid", d: "Commission is approved once the client pays, then paid out monthly." },
@@ -288,6 +307,41 @@ export default function Affiliates() {
         </div>
       </section>
 
+      {/* Services you can promote */}
+      <section id="services" className="py-16 md:py-24 scroll-mt-20">
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Services you can promote</h2>
+            <p className="text-lg text-slate-600">Six services with clear, published prices, so your contacts know what they're getting and you know what you'll earn.</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {COMMISSIONS.map((c) => {
+              const svc = PACKAGE_SERVICES.find((s) => s.id === c.serviceId);
+              const pk = (svc?.packages || []).filter((p) => p.price !== "Custom").slice(0, 3);
+              return (
+                <div key={c.serviceId} className="rounded-3xl border border-slate-200 bg-white p-6 flex flex-col">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-lg font-bold text-slate-900">{c.label}</h3>
+                    <span className="shrink-0 rounded-full bg-blue-50 text-primary text-xs font-bold px-3 py-1">{rateText(c)}</span>
+                  </div>
+                  <p className="text-sm text-slate-600 mt-2">{c.pitch}</p>
+                  <ul className="mt-4 grid gap-1.5 text-sm flex-1">
+                    {pk.map((p) => (
+                      <li key={p.name} className="flex justify-between gap-3 border-b border-slate-100 pb-1.5 last:border-0">
+                        <span className="text-slate-700">{p.name}</span>
+                        <span className="font-semibold text-slate-900 whitespace-nowrap">{p.price}{p.billing.trim() === "/mo" ? "/mo" : p.billing.trim() === "start" ? "+" : ""}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {exampleFor(c) && <p className="mt-4 rounded-xl bg-green-50 text-green-900 text-sm font-medium p-3">{exampleFor(c)}</p>}
+                  <Link href={SERVICE_PAGES[c.serviceId] || "/services"} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">See the service page <ArrowRight className="w-4 h-4" /></Link>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Who it's for + rules */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl grid lg:grid-cols-2 gap-12">
@@ -327,7 +381,7 @@ export default function Affiliates() {
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Apply to the partner program</h2>
-            <p className="text-lg text-slate-600">Free to join and approved instantly. Your referral links, dashboard sign-in and partner kit arrive by email straight away.</p>
+            <p className="text-lg text-slate-600">Free to join. We review every application within 2 business days, then your referral links, dashboard sign-in and partner kit arrive by email.</p>
           </div>
           <div className="rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-900/5 p-6 md:p-8">
             <ApplyForm />

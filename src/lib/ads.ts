@@ -52,9 +52,28 @@ function captureReferral(params: URLSearchParams) {
   const code = (params.get('ref') || '').toLowerCase();
   if (!/^[a-z0-9][a-z0-9-]{1,31}$/.test(code)) return;
   const store = safeStorage();
+  countClick(code, store);
   if (!store) return;
   if (getReferral()) return;
   store.setItem(REF_KEY, JSON.stringify({ code, t: Date.now() }));
+}
+
+/** Tells the partner program a visit came through this code: once per code per browser per day. Counts only, no IPs. */
+function countClick(code: string, store: Storage | null) {
+  try {
+    const key = `ego_rc_${code}`;
+    const today = new Date().toISOString().slice(0, 10);
+    if (store?.getItem(key) === today) return;
+    store?.setItem(key, today);
+    const host = document.referrer ? new URL(document.referrer).hostname : '';
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get('utm_source') || (host && host !== window.location.hostname ? host : 'direct');
+    const body = JSON.stringify({ code, source, page: window.location.pathname });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/affiliate?action=click', new Blob([body], { type: 'text/plain' }));
+    else fetch('/api/affiliate?action=click', { method: 'POST', body, keepalive: true }).catch(() => {});
+  } catch {
+    /* never block the page for analytics */
+  }
 }
 
 export function getReferral(): string {

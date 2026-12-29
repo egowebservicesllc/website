@@ -8,6 +8,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { BUSINESS } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { demoApi, isPortalDemo } from "@/lib/portalDemo";
 
 /**
  * Client portal (portal.egowebservices.com, also /portal on the main site).
@@ -52,6 +53,7 @@ const fmtDate = (ms: number | null) => (ms ? new Date(ms).toLocaleDateString(und
 const fmtSize = (b?: number) => (!b ? "" : b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
 
 async function api<T = any>(action: string, opts: { method?: "GET" | "POST"; body?: unknown; query?: string; form?: FormData } = {}): Promise<T> {
+  if (isPortalDemo()) return demoApi(action, opts.query) as T;
   const res = await fetch(`/api/portal?action=${action}${opts.query ? `&${opts.query}` : ""}`, {
     method: opts.method || "GET",
     credentials: "same-origin",
@@ -366,6 +368,14 @@ export default function Portal() {
         </div>
       </header>
 
+      {isPortalDemo() && state === "in" && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm">
+          <div className="container mx-auto px-4 md:px-6 max-w-5xl py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span>Demo with sample data: this is the portal every EGO client gets.</span>
+            <a href={`${site()}/contact`} className="font-semibold underline underline-offset-4">Get a free quote</a>
+          </div>
+        </div>
+      )}
       <main className="flex-1 container mx-auto px-4 md:px-6 py-10 md:py-14 max-w-5xl">
         {(error || notice) && (
           <div className={cn("mb-6 rounded-2xl border p-4 text-sm font-medium", error ? "border-red-200 bg-red-50 text-red-800" : "border-green-200 bg-green-50 text-green-800")} role="status">

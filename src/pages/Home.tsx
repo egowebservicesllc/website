@@ -1,4 +1,6 @@
 import { Seo } from "@/components/Seo";
+import { FreeTools } from "@/components/FreeTools";
+import { FounderSection } from "@/components/FounderSection";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -177,6 +179,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <FreeTools />
 
       {/* Google Cloud Partner + promo video */}
       <section className="py-24 bg-white overflow-hidden">
@@ -451,6 +455,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FounderSection />
 
       {/* How It Works */}
       <section className="py-24 bg-slate-50 border-y border-slate-100">

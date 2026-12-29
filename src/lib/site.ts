@@ -336,6 +336,18 @@ PAGES["/free-cloud-cost-review"] = {
   title: "Free Cloud Cost Review (AWS, GCP, Azure)",
   description: "Send us your cloud bill and a senior engineer will point out where you're overpaying on AWS, Google Cloud or Azure. Free, no obligation.",
 };
+PAGES["/design-my-cloud"] = {
+  path: "/design-my-cloud",
+  name: "Design my cloud",
+  title: "Design My Cloud: Free Cloud Architecture Planner",
+  description: "Answer five questions and get a reference architecture, region and rough monthly budget on Google Cloud, AWS or Azure. Free, instant, no sign-up.",
+};
+PAGES["/cloud-bill-check"] = {
+  path: "/cloud-bill-check",
+  name: "Cloud bill check",
+  title: "Free Cloud Bill Check for AWS, Google Cloud & Azure",
+  description: "Drop in your cloud billing CSV and see where your money goes and where to save. Read in your browser, never uploaded. Free.",
+};
 PAGES["/free-website-check"] = {
   path: "/free-website-check",
   name: "Free website check",
