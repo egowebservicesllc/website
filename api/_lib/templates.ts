@@ -15,8 +15,8 @@ export function confirmationEmail(lead: Lead, opts: { paymentUrl?: string; price
   ].filter(Boolean);
 
   const paySection = opts.paymentUrl
-    ? `Ready to get started? ${opts.packageLabel} is a fixed-price package, so you can secure your spot right away with our secure Stripe checkout:\n${opts.paymentUrl}\n\nPrefer to talk first? No problem. A senior engineer will still reply within ${ENV.responseTime}, and you can book a free 30-minute call any time: ${ENV.calendlyUrl}`
-    : `What happens next:\n1. A senior engineer reviews your request.\n2. You get a reply within ${ENV.responseTime}, with any questions we need for a fixed quote.\n3. You receive a clear proposal with scope, timeline and fixed pricing.\n\nWant to move faster? Book a free 30-minute call: ${ENV.calendlyUrl}`;
+    ? `Ready to get started? ${opts.packageLabel} is a fixed-price package, so you can secure your spot right away with our secure Stripe checkout:\n${opts.paymentUrl}\n\nPrefer to talk first? No problem. An expert will still reply within ${ENV.responseTime}, and you can book a free 30-minute call any time: ${ENV.calendlyUrl}`
+    : `What happens next:\n1. An expert reviews your request.\n2. You get a reply within ${ENV.responseTime}, with any questions we need for a fixed quote.\n3. You receive a clear proposal with scope, timeline and fixed pricing.\n\nWant to move faster? Book a free 30-minute call: ${ENV.calendlyUrl}`;
 
   const text = `Hi ${firstName(lead.name)},
 
@@ -36,7 +36,7 @@ ${ENV.signatureName}`;
       `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;background:#f1f5f9;border-radius:12px;margin:0 0 20px"><tr><td style="padding:16px 20px;font-size:14px;line-height:1.7">${summary.map((s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")).join("<br>")}</td></tr></table>` +
       textToHtml(
         opts.paymentUrl
-          ? `Ready to get started? ${opts.packageLabel} is a fixed-price package, so you can secure your spot right away with the button below (secure Stripe checkout).\n\nPrefer to talk first? No problem. A senior engineer will still reply within ${ENV.responseTime}, and you can book a free 30-minute call any time: ${ENV.calendlyUrl}`
+          ? `Ready to get started? ${opts.packageLabel} is a fixed-price package, so you can secure your spot right away with the button below (secure Stripe checkout).\n\nPrefer to talk first? No problem. An expert will still reply within ${ENV.responseTime}, and you can book a free 30-minute call any time: ${ENV.calendlyUrl}`
           : paySection,
       ),
     ctaLabel: opts.paymentUrl ? `Pay securely: ${opts.priceLabel}` : "Book a free 30-minute call",
@@ -77,7 +77,7 @@ export function paymentReceivedEmail(name: string, ref: string, amountLabel: str
 
 Thank you, we've received your payment of ${amountLabel}${what} (reference ${ref}).
 
-Your project is now scheduled. A senior engineer will contact you within ${ENV.responseTime} to kick things off. If you'd like to pick a time now, book here: ${ENV.calendlyUrl}
+Your project is now scheduled. An expert will contact you within ${ENV.responseTime} to kick things off. If you'd like to pick a time now, book here: ${ENV.calendlyUrl}
 
 You can follow your order, message our team and upload files in your client portal: ${ENV.portalUrl}
 
@@ -86,7 +86,7 @@ ${ENV.signatureName}`;
   const html = layout({
     heading: "Payment received, thank you!",
     bodyHtml: textToHtml(
-      `Thank you, we've received your payment of ${amountLabel}${what} (reference ${ref}).\n\nYour project is now scheduled. A senior engineer will contact you within ${ENV.responseTime} to kick things off. Want to pick a time now? Book your kickoff call: ${ENV.calendlyUrl}`,
+      `Thank you, we've received your payment of ${amountLabel}${what} (reference ${ref}).\n\nYour project is now scheduled. An expert will contact you within ${ENV.responseTime} to kick things off. Want to pick a time now? Book your kickoff call: ${ENV.calendlyUrl}`,
     ),
     ctaLabel: "Open your client portal",
     ctaUrl: ENV.portalUrl,
