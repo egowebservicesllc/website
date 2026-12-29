@@ -317,7 +317,9 @@ export default function Affiliates() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {COMMISSIONS.map((c) => {
               const svc = PACKAGE_SERVICES.find((s) => s.id === c.serviceId);
-              const pk = (svc?.packages || []).filter((p) => p.price !== "Custom").slice(0, 3);
+              const priced = (svc?.packages || []).filter((p) => p.price !== "Custom");
+              // Hosting: show where each range starts (Shared, VPS, Dedicated).
+              const pk = c.serviceId === "hosting" ? priced.filter((p, i) => priced.findIndex((x) => x.group === p.group) === i).slice(0, 3) : priced.slice(0, 3);
               return (
                 <div key={c.serviceId} className="rounded-3xl border border-slate-200 bg-white p-6 flex flex-col">
                   <div className="flex items-start justify-between gap-3">

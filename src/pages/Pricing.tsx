@@ -11,6 +11,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { ProjectEstimator } from "@/components/ProjectEstimator";
 import { cn } from "@/lib/utils";
 import { PACKAGE_SERVICES } from "@/lib/packages";
+import { HostingPlans } from "@/components/HostingPlans";
 
 /** Service pages that explain each package group in detail. */
 const SERVICE_PAGE: Record<string, string> = {
@@ -136,7 +137,10 @@ export default function Pricing() {
                 )}
               </div>
 
+              {activeService.id === "hosting" && <HostingPlans heading={false} />}
+
               {/* Packages Grid */}
+              {activeService.id !== "hosting" && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 {activeService.packages.map((pkg, i) => (
                   <div
@@ -197,6 +201,7 @@ export default function Pricing() {
                   </div>
                 ))}
               </div>
+              )}
 
               <div className="mt-12 max-w-4xl mx-auto rounded-2xl bg-slate-50 border border-slate-200 px-6 py-5 grid sm:grid-cols-3 gap-4 text-sm text-slate-700">
                 <div className="flex items-start gap-2.5"><Lock className="w-5 h-5 text-primary shrink-0" /><span><strong className="text-slate-900">Secure payment.</strong> Pay by card through Stripe; we never see your card details.</span></div>
