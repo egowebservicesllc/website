@@ -167,7 +167,7 @@ export async function planPdf(): Promise<Uint8Array> {
 
   pdf.eyebrow("6. Promotion rules");
   pdf.heading("How you may promote us");
-  pdf.bullets(RULES.slice(5).concat([
+  pdf.bullets(RULES.filter((r) => /self-referral|brand name/i.test(r)).concat([
     "Make it clear that you may earn a commission when you recommend us (for example \"I may earn a referral fee\").",
     "Use only our official banners, videos, logos and descriptions, without changing them, and don't present yourself as EGO Web Services or as our employee.",
     "Don't promise prices, discounts, delivery dates or results on our behalf. We quote every project ourselves.",
@@ -182,6 +182,7 @@ export async function planPdf(): Promise<Uint8Array> {
     "Either side can leave the program at any time. Approved commission is still paid, unless the account is closed for breaking these rules or for fraud, in which case unpaid commission is forfeited.",
     "We decide whether a client qualifies as your referral using our tracking and records. If two partners claim the same client, the first tracked referral counts.",
     "Keep any non-public information about our clients, prices or plans confidential.",
+    "We review every application and may decline applications that aren't a good fit. We can end a partnership that breaks these rules.",
     "By applying to the program you accept these terms.",
   ]);
 
@@ -251,7 +252,8 @@ export async function guidePdf(): Promise<Uint8Array> {
   pdf.eyebrow("Who to approach");
   pdf.heading("Who each service is for");
   pdf.table(["Service", "Great fit", "You earn (Partner)"], COMMISSIONS.map((c) => [c.label, c.pitch, rateLabel(c.rate, c.type === "recurring", c.months)]), [1.2, 2.4, 1.2], { size: 9 });
-  pdf.para("Easy door-openers: the free cloud cost review and the free website check. They cost the client nothing and often turn into projects, and both count as referrals.", { color: "#334155", size: 10 });
+  pdf.para("Easy door-openers: our free tools. Design my cloud, the cloud bill check, the cloud health check, the free cloud cost review and the free website check cost the client nothing, take minutes and often turn into projects. Leads from them count as your referrals.", { color: "#334155", size: 10 });
+  pdf.para("Hosting tip: link straight to a range with /hosting#shared-hosting, /hosting#vps-hosting or /hosting#dedicated-servers. Every plan can be paid monthly or yearly (2 months free), and you earn on every payment for 12 months.", { color: "#334155", size: 10 });
 
   pdf.eyebrow("Your dashboard");
   pdf.heading("What each status means");
