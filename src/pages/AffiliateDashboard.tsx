@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
   BarChart3, Check, Copy, Download, Eye, FileText, Image as ImageIcon, Link2, Linkedin, Loader2, LogOut, Mail, MessageCircle,
-  PlayCircle, Trophy, Users, Wallet,
+  MousePointerClick, PlayCircle, Trophy, Users, Wallet,
 } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { Layout } from "@/components/layout/Layout";
@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import {
   BANNERS, COMMISSIONS, LEVELS, LINK_TARGETS, MIN_PAYOUT, PARTNER_DOCS, REF_PARAM, REFUND_WINDOW_DAYS, VIDEOS, money, nextLevel, rateText,
-  type Level, type PartnerStats, type Referral, type ReferralStatus,
+  type ClickStats, type Level, type PartnerStats, type Referral, type ReferralStatus,
 } from "@/lib/affiliates";
 
 interface Me {
@@ -20,6 +20,8 @@ interface Me {
   joined: string | null;
   referrals: Referral[];
   stats: PartnerStats;
+  /** Null until click tracking is connected. */
+  clicks?: ClickStats | null;
 }
 
 /* ---------------- Demo data (/affiliates/dashboard?demo=1) ---------------- */
@@ -30,16 +32,33 @@ const DEMO: Me = {
   code: "sarah-7f3a",
   joined: "2026-08-01T00:00:00Z",
   referrals: [
-    { id: "1", date: "2026-11-18", client: "N***** L******", service: "Cloud Consulting & Migration", pkg: "Cloud Migration", value: 7200, recurring: false, commission: 936, status: "Paid" },
-    { id: "2", date: "2026-11-12", client: "B**** D*****", service: "Web Development", pkg: "Starter Website", value: 1500, recurring: false, commission: 225, status: "Quoted" },
-    { id: "3", date: "2026-11-09", client: "Q***** F****", service: "Managed Hosting", pkg: "Performance VPS", value: 45, recurring: true, commission: 178.2, status: "Paid" },
-    { id: "4", date: "2026-11-02", client: "A*** S*****", service: "Branding & Design", pkg: "Custom Corporate", value: null, recurring: false, commission: null, status: "Lead" },
-    { id: "5", date: "2026-10-21", client: "T***** A******", service: "Digital Marketing", pkg: "Social Starter", value: 1200, recurring: true, commission: 720, status: "Approved" },
-    { id: "6", date: "2026-09-25", client: "M**** R*****", service: "Web Development", pkg: "E-commerce Platform", value: 9100, recurring: false, commission: 1092, status: "Paid out" },
-    { id: "7", date: "2026-09-02", client: "K***** T*****", service: "Mobile App Development", pkg: "MVP App", value: 6000, recurring: false, commission: 600, status: "Lost" },
-    { id: "8", date: "2026-08-20", client: "R**** H*****", service: "Cloud Consulting & Migration", pkg: "Cloud Readiness Assessment", value: 2000, recurring: false, commission: 200, status: "Paid out" },
+    { id: "1", date: "2026-11-18", client: "N***** L******", service: "Cloud Consulting & Migration", pkg: "Cloud Migration", value: 7200, recurring: false, commission: 936, status: "Paid", country: "United Kingdom" },
+    { id: "2", date: "2026-11-12", client: "B**** D*****", service: "Web Development", pkg: "Starter Website", value: 1500, recurring: false, commission: 225, status: "Quoted", country: "United Arab Emirates" },
+    { id: "3", date: "2026-11-09", client: "Q***** F****", service: "Managed Hosting", pkg: "Performance VPS", value: 45, recurring: true, commission: 178.2, status: "Paid", country: "Saudi Arabia" },
+    { id: "4", date: "2026-11-02", client: "A*** S*****", service: "Branding & Design", pkg: "Custom Corporate", value: null, recurring: false, commission: null, status: "Lead", country: "United States" },
+    { id: "5", date: "2026-10-21", client: "T***** A******", service: "Digital Marketing", pkg: "Social Starter", value: 1200, recurring: true, commission: 720, status: "Approved", country: "Canada" },
+    { id: "6", date: "2026-09-25", client: "M**** R*****", service: "Web Development", pkg: "E-commerce Platform", value: 9100, recurring: false, commission: 1092, status: "Paid out", country: "Egypt" },
+    { id: "7", date: "2026-09-02", client: "K***** T*****", service: "Mobile App Development", pkg: "MVP App", value: 6000, recurring: false, commission: 600, status: "Lost", country: "Qatar" },
+    { id: "8", date: "2026-08-20", client: "R**** H*****", service: "Cloud Consulting & Migration", pkg: "Cloud Readiness Assessment", value: 2000, recurring: false, commission: 200, status: "Paid out", country: "United States" },
   ],
   stats: { leads: 8, paidClients: 5, level: "pro", pending: 1114.2, approved: 720, paidOut: 1292, potential: 225, recruited: 2 },
+  clicks: {
+    total: 612,
+    last30: 148,
+    days: Array.from({ length: 30 }, (_, i) => ({ d: new Date(Date.now() - (29 - i) * 86400_000).toISOString().slice(0, 10), n: [2, 5, 3, 8, 4, 6, 1, 7, 9, 3, 4, 6, 2, 5, 8, 4, 3, 7, 5, 6, 2, 4, 9, 6, 3, 5, 4, 2, 6, 4][i] })),
+    countries: [["US", 61], ["AE", 24], ["SA", 21], ["GB", 17], ["CA", 12], ["EG", 8], ["XX", 5]],
+    sources: [["linkedin.com", 64], ["direct", 38], ["newsletter", 22], ["youtube.com", 15], ["google.com", 9]],
+    pages: [["/", 71], ["/google-cloud", 42], ["/hosting", 21], ["/web-development", 14]],
+  },
+};
+
+const regionName = (cc: string) => {
+  if (cc === "XX") return "Unknown";
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(cc) || cc;
+  } catch {
+    return cc;
+  }
 };
 
 /* ---------------- Helpers ---------------- */
@@ -197,7 +216,57 @@ function Overview({ me, goLinks }: { me: Me; goLinks: () => void }) {
         </div>
       </div>
 
+      <Traffic clicks={me.clicks} signups={stats.leads + (stats.recruited || 0)} />
+
       <ReferralsTable rows={referrals.slice(0, 5)} title="Latest referrals" />
+    </div>
+  );
+}
+
+function TopList({ title, rows, label }: { title: string; rows: [string, number][]; label?: (k: string) => string }) {
+  const max = Math.max(1, ...rows.map((r) => r[1]));
+  return (
+    <div>
+      <h4 className="text-sm font-semibold text-slate-900 mb-3">{title}</h4>
+      {rows.length === 0 ? <p className="text-sm text-slate-500">No data yet.</p> : (
+        <ul className="space-y-2">
+          {rows.slice(0, 5).map(([k, n]) => (
+            <li key={k} className="text-sm">
+              <div className="flex justify-between gap-3"><span className="text-slate-700 truncate">{label ? label(k) : k}</span><span className="font-semibold text-slate-900">{n}</span></div>
+              <div className="h-1.5 mt-1 rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-primary/70" style={{ width: `${(n / max) * 100}%` }} /></div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Traffic({ clicks, signups }: { clicks?: ClickStats | null; signups: number }) {
+  if (!clicks) return null;
+  const max = Math.max(1, ...clicks.days.map((d) => d.n));
+  const rate = clicks.total ? Math.round((signups / clicks.total) * 1000) / 10 : 0;
+  return (
+    <div className="rounded-2xl bg-white border border-slate-200 p-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <h3 className="font-bold text-slate-900 flex items-center gap-2"><MousePointerClick className="w-5 h-5 text-primary" /> Link clicks</h3>
+        <div className="flex gap-6 text-sm">
+          <span><span className="block text-2xl font-extrabold text-slate-900">{clicks.last30}</span><span className="text-slate-500">last 30 days</span></span>
+          <span><span className="block text-2xl font-extrabold text-slate-900">{clicks.total}</span><span className="text-slate-500">all time</span></span>
+          <span><span className="block text-2xl font-extrabold text-slate-900">{rate}%</span><span className="text-slate-500">clicks to sign-ups</span></span>
+        </div>
+      </div>
+      <div className="flex items-end gap-1 h-24 mb-2" aria-label="Clicks per day, last 30 days">
+        {clicks.days.map((d) => (
+          <div key={d.d} title={`${d.d}: ${d.n}`} className="flex-1 rounded-t bg-primary/75" style={{ height: `${Math.max(3, (d.n / max) * 100)}%` }} />
+        ))}
+      </div>
+      <p className="text-xs text-slate-500 mb-6">Each bar is one day. A visitor is counted once per day; we never store IP addresses.</p>
+      <div className="grid sm:grid-cols-3 gap-6">
+        <TopList title="Where clicks come from" rows={clicks.sources} />
+        <TopList title="Countries" rows={clicks.countries} label={regionName} />
+        <TopList title="Landing pages" rows={clicks.pages} />
+      </div>
     </div>
   );
 }
@@ -271,13 +340,14 @@ function ReferralsTable({ rows, title }: { rows: Referral[]; title: string }) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm min-w-[680px]">
             <thead className="text-left text-slate-600 border-y border-slate-100 bg-slate-50">
-              <tr><th className="px-6 py-3 font-semibold">Date</th><th className="px-6 py-3 font-semibold">Client</th><th className="px-6 py-3 font-semibold">Service</th><th className="px-6 py-3 font-semibold">Deal</th><th className="px-6 py-3 font-semibold">Commission</th><th className="px-6 py-3 font-semibold">Status</th></tr>
+              <tr><th className="px-6 py-3 font-semibold">Date</th><th className="px-6 py-3 font-semibold">Client</th><th className="px-6 py-3 font-semibold">Country</th><th className="px-6 py-3 font-semibold">Service</th><th className="px-6 py-3 font-semibold">Deal</th><th className="px-6 py-3 font-semibold">Commission</th><th className="px-6 py-3 font-semibold">Status</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id} className="border-b border-slate-100 last:border-0">
                   <td className="px-6 py-3 text-slate-600 whitespace-nowrap">{new Date(r.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
                   <td className="px-6 py-3 font-medium text-slate-900">{r.client}</td>
+                  <td className="px-6 py-3 text-slate-600">{r.country || "—"}</td>
                   <td className="px-6 py-3 text-slate-700">{r.service}<span className="block text-slate-500">{r.pkg}</span></td>
                   <td className="px-6 py-3 text-slate-700">{r.value === null ? "Being quoted" : `${money(r.value)}${r.recurring ? "/mo" : ""}`}</td>
                   <td className={cn("px-6 py-3 font-semibold", r.status === "Lost" ? "text-slate-400 line-through" : "text-slate-900")}>{r.commission === null ? <span className="font-normal text-slate-500">Once priced</span> : money(r.commission)}</td>

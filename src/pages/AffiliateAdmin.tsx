@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  BarChart3, Check, Download, ExternalLink, Eye, Loader2, LogOut, Mail, RotateCcw, Search, UserPlus, Users, Wallet,
+  BarChart3, Check, ClipboardCheck, Download, ExternalLink, Eye, Loader2, LogOut, Mail, RotateCcw, Search, UserPlus, Users, Wallet, X,
 } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { Layout } from "@/components/layout/Layout";
@@ -20,6 +20,8 @@ interface AdminPartner {
   recruitedBy: string | null;
   stats: PartnerStats;
   signups: number;
+  /** Visits through the partner's links (counts only, no IPs). Missing until click tracking is connected. */
+  clicks?: { total: number; last30: number };
   taskUrl: string | null;
 }
 interface AdminReferral {
@@ -33,17 +35,34 @@ interface AdminReferral {
   recurring: boolean;
   commission: number | null;
   status: ReferralStatus;
+  country?: string | null;
   partnerCode: string;
   partnerName: string;
   taskUrl: string | null;
   approved: boolean;
   paidOut: boolean;
 }
+interface AdminApplication {
+  id: string;
+  code: string | null;
+  name: string;
+  company: string | null;
+  email: string | null;
+  date: string;
+  status: "pending" | "declined";
+  audience: string | null;
+  site: string | null;
+  plan: string | null;
+  services: string | null;
+  recruitedBy: string | null;
+  taskUrl: string | null;
+}
 interface Overview {
   email: string;
-  totals: { partners: number; newPartners30: number; signups: number; referrals: number; paidClients: number; pending: number; approved: number; paidOut: number; pipeline: number };
+  totals: { partners: number; newPartners30: number; signups: number; referrals: number; paidClients: number; pending: number; approved: number; paidOut: number; pipeline: number; clicks?: number; clicks30?: number; applicationsPending?: number };
   partners: AdminPartner[];
   referrals: AdminReferral[];
+  applications?: AdminApplication[];
 }
 
 /* ---------------- Demo data (/affiliates/admin?demo=1) ---------------- */
@@ -51,19 +70,24 @@ interface Overview {
 const st = (s: Partial<PartnerStats>): PartnerStats => ({ leads: 0, paidClients: 0, level: "partner", pending: 0, approved: 0, paidOut: 0, potential: 0, recruited: 0, ...s });
 const DEMO: Overview = {
   email: "info@egowebservices.com",
-  totals: { partners: 4, newPartners30: 2, signups: 14, referrals: 12, paidClients: 6, pending: 1114.2, approved: 720, paidOut: 1292, pipeline: 1874 },
+  totals: { partners: 4, newPartners30: 2, signups: 14, referrals: 12, paidClients: 6, pending: 1114.2, approved: 720, paidOut: 1292, pipeline: 1874, clicks: 862, clicks30: 264, applicationsPending: 2 },
+  applications: [
+    { id: "a1", code: "karim-4d10", name: "Karim Haddad", company: "Gulf Growth Partners", email: "karim@example.com", date: "2026-12-28T09:00:00Z", status: "pending", audience: "Business owners and startups", site: "linkedin.com/in/karim", plan: "I advise SMEs in Riyadh and Dubai on digital transformation and would introduce clients who need cloud migration.", services: "Cloud Consulting & Migration, Web Development", recruitedBy: "sarah-7f3a", taskUrl: null },
+    { id: "a2", code: "emma-77b1", name: "Emma Clarke", company: null, email: "emma@example.com", date: "2026-12-27T15:00:00Z", status: "pending", audience: "Online community, blog or YouTube", site: "youtube.com/@emmabuilds", plan: "Tech YouTube channel (18k subscribers) reviewing hosting providers.", services: "Managed Hosting", recruitedBy: null, taskUrl: null },
+    { id: "a3", code: "deals-0f2c", name: "Coupon Deals", company: null, email: "deals@example.com", date: "2026-12-20T10:00:00Z", status: "declined", audience: "Other", site: "coupon-site.example", plan: "Coupon listings.", services: "All", recruitedBy: null, taskUrl: null },
+  ],
   partners: [
-    { code: "omar-91c2", name: "Omar Khaled", company: "Nile Digital", email: "omar@example.com", joined: "2026-12-18T10:00:00Z", audience: "Agency or freelancer clients", site: "nile-digital.example", recruitedBy: "sarah-7f3a", stats: st({ leads: 1, potential: 504 }), signups: 1, taskUrl: null },
-    { code: "lina-2b80", name: "Lina Park", company: null, email: "lina@example.com", joined: "2026-12-02T10:00:00Z", audience: "Online community, blog or YouTube", site: "youtube.com/@lina", recruitedBy: "sarah-7f3a", stats: st({ leads: 2, potential: 1145 }), signups: 2, taskUrl: null },
-    { code: "david-55ea", name: "David Mensah", company: "Mensah Advisory", email: "david@example.com", joined: "2026-10-11T10:00:00Z", audience: "Business owners and startups", site: "linkedin.com/in/david", recruitedBy: null, stats: st({ leads: 1, paidClients: 1, approved: 0 }), signups: 1, taskUrl: null },
-    { code: "sarah-7f3a", name: "Sarah Ahmed", company: "Ahmed Consulting", email: "sarah@example.com", joined: "2026-08-01T10:00:00Z", audience: "IT and engineering teams", site: "linkedin.com/in/sarah", recruitedBy: null, stats: st({ leads: 8, paidClients: 5, level: "pro", pending: 1114.2, approved: 720, paidOut: 1292, potential: 225, recruited: 2 }), signups: 10, taskUrl: null },
+    { code: "omar-91c2", name: "Omar Khaled", company: "Nile Digital", email: "omar@example.com", joined: "2026-12-18T10:00:00Z", audience: "Agency or freelancer clients", site: "nile-digital.example", recruitedBy: "sarah-7f3a", stats: st({ leads: 1, potential: 504 }), signups: 1, clicks: { total: 46, last30: 46 }, taskUrl: null },
+    { code: "lina-2b80", name: "Lina Park", company: null, email: "lina@example.com", joined: "2026-12-02T10:00:00Z", audience: "Online community, blog or YouTube", site: "youtube.com/@lina", recruitedBy: "sarah-7f3a", stats: st({ leads: 2, potential: 1145 }), signups: 2, clicks: { total: 133, last30: 58 }, taskUrl: null },
+    { code: "david-55ea", name: "David Mensah", company: "Mensah Advisory", email: "david@example.com", joined: "2026-10-11T10:00:00Z", audience: "Business owners and startups", site: "linkedin.com/in/david", recruitedBy: null, stats: st({ leads: 1, paidClients: 1, approved: 0 }), signups: 1, clicks: { total: 71, last30: 12 }, taskUrl: null },
+    { code: "sarah-7f3a", name: "Sarah Ahmed", company: "Ahmed Consulting", email: "sarah@example.com", joined: "2026-08-01T10:00:00Z", audience: "IT and engineering teams", site: "linkedin.com/in/sarah", recruitedBy: null, stats: st({ leads: 8, paidClients: 5, level: "pro", pending: 1114.2, approved: 720, paidOut: 1292, potential: 225, recruited: 2 }), signups: 10, clicks: { total: 612, last30: 148 }, taskUrl: null },
   ],
   referrals: [
-    { id: "r1", date: "2026-12-20T09:00:00Z", client: "Nadia Ltd", clientEmail: "hello@nadia.example", service: "Branding & Design", pkg: "Complete Brand", value: 2800, recurring: false, commission: 504, status: "Lead", partnerCode: "omar-91c2", partnerName: "Omar Khaled", taskUrl: null, approved: false, paidOut: false },
-    { id: "r2", date: "2026-11-18T09:00:00Z", client: "Nile Logistics", clientEmail: "it@nilelog.example", service: "Cloud Consulting & Migration", pkg: "Cloud Migration", value: 7200, recurring: false, commission: 936, status: "Paid", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: false, paidOut: false },
-    { id: "r3", date: "2026-11-09T09:00:00Z", client: "Qasr Foods", clientEmail: "ops@qasr.example", service: "Managed Hosting", pkg: "Performance VPS", value: 45, recurring: true, commission: 178.2, status: "Paid", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: false, paidOut: false },
-    { id: "r4", date: "2026-10-21T09:00:00Z", client: "Tamer Academy", clientEmail: "info@tamer.example", service: "Digital Marketing", pkg: "Social Starter", value: 1200, recurring: true, commission: 720, status: "Approved", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: true, paidOut: false },
-    { id: "r5", date: "2026-09-25T09:00:00Z", client: "Mona Retail", clientEmail: "mona@retail.example", service: "Web Development", pkg: "E-commerce Platform", value: 9100, recurring: false, commission: 1092, status: "Paid out", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: true, paidOut: true },
+    { id: "r1", date: "2026-12-20T09:00:00Z", client: "Nadia Ltd", clientEmail: "hello@nadia.example", service: "Branding & Design", pkg: "Complete Brand", value: 2800, recurring: false, commission: 504, country: "United Kingdom", status: "Lead", partnerCode: "omar-91c2", partnerName: "Omar Khaled", taskUrl: null, approved: false, paidOut: false },
+    { id: "r2", date: "2026-11-18T09:00:00Z", client: "Nile Logistics", clientEmail: "it@nilelog.example", service: "Cloud Consulting & Migration", pkg: "Cloud Migration", value: 7200, recurring: false, commission: 936, country: "United Arab Emirates", status: "Paid", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: false, paidOut: false },
+    { id: "r3", date: "2026-11-09T09:00:00Z", client: "Qasr Foods", clientEmail: "ops@qasr.example", service: "Managed Hosting", pkg: "Performance VPS", value: 45, recurring: true, commission: 178.2, country: "Qatar", status: "Paid", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: false, paidOut: false },
+    { id: "r4", date: "2026-10-21T09:00:00Z", client: "Tamer Academy", clientEmail: "info@tamer.example", service: "Digital Marketing", pkg: "Social Starter", value: 1200, recurring: true, commission: 720, country: "Saudi Arabia", status: "Approved", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: true, paidOut: false },
+    { id: "r5", date: "2026-09-25T09:00:00Z", client: "Mona Retail", clientEmail: "mona@retail.example", service: "Web Development", pkg: "E-commerce Platform", value: 9100, recurring: false, commission: 1092, country: "United States", status: "Paid out", partnerCode: "sarah-7f3a", partnerName: "Sarah Ahmed", taskUrl: null, approved: true, paidOut: true },
   ],
 };
 
@@ -129,8 +153,8 @@ function OverviewTab({ o }: { o: Overview }) {
   return (
     <div className="grid gap-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat label="Partners" value={String(t.partners)} sub={`${t.newPartners30} joined in the last 30 days`} />
-        <Stat label="Sign-ups through partner links" value={String(t.signups)} sub={`${t.referrals} clients · ${t.signups - t.referrals} partners`} />
+        <Stat label="Partners" value={String(t.partners)} sub={`${t.newPartners30} joined in the last 30 days${t.applicationsPending ? ` · ${t.applicationsPending} waiting for review` : ""}`} />
+        <Stat label="Sign-ups through partner links" value={String(t.signups)} sub={`${t.referrals} clients · ${t.signups - t.referrals} partners${t.clicks30 !== undefined ? ` · ${t.clicks30} link clicks in 30 days` : ""}`} />
         <Stat label="Paying clients (12 months)" value={String(t.paidClients)} sub={`Pipeline: ${money(t.pipeline)} in commission`} />
         <Stat label="Commission to pay" value={money(t.approved)} sub={`Pending ${money(t.pending)} · paid ${money(t.paidOut)}`} />
       </div>
@@ -193,8 +217,8 @@ function PartnersTab({ o }: { o: Overview }) {
   const rows = o.partners.filter((p) => !q || `${p.name} ${p.company} ${p.email} ${p.code}`.toLowerCase().includes(q.toLowerCase()));
   const exportCsv = () =>
     downloadCsv("ego-partners.csv", [
-      ["Name", "Company", "Email", "Code", "Joined", "Level", "Sign-ups", "Clients referred", "Partners recruited", "Paying clients", "Pending", "Ready to pay", "Paid out", "Recruited by", "Audience", "Website"],
-      ...rows.map((p) => [p.name, p.company, p.email, p.code, p.joined.slice(0, 10), levelName(p.stats.level), p.signups, p.stats.leads, p.stats.recruited || 0, p.stats.paidClients, p.stats.pending, p.stats.approved, p.stats.paidOut, p.recruitedBy, p.audience, p.site]),
+      ["Name", "Company", "Email", "Code", "Joined", "Level", "Link clicks", "Sign-ups", "Clients referred", "Partners recruited", "Paying clients", "Pending", "Ready to pay", "Paid out", "Recruited by", "Audience", "Website"],
+      ...rows.map((p) => [p.name, p.company, p.email, p.code, p.joined.slice(0, 10), levelName(p.stats.level), p.clicks?.total ?? "", p.signups, p.stats.leads, p.stats.recruited || 0, p.stats.paidClients, p.stats.pending, p.stats.approved, p.stats.paidOut, p.recruitedBy, p.audience, p.site]),
     ]);
   return (
     <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
@@ -210,7 +234,7 @@ function PartnersTab({ o }: { o: Overview }) {
         <table className="w-full text-sm min-w-[980px]">
           <thead className="text-left text-slate-600 border-y border-slate-100 bg-slate-50">
             <tr>
-              {["Partner", "Code", "Joined", "Level", "Sign-ups", "Paying", "Pending", "Ready to pay", "Paid out", ""].map((h) => <th key={h} className="px-5 py-3 font-semibold whitespace-nowrap">{h}</th>)}
+              {["Partner", "Code", "Joined", "Level", "Clicks", "Sign-ups", "Paying", "Pending", "Ready to pay", "Paid out", ""].map((h) => <th key={h} className="px-5 py-3 font-semibold whitespace-nowrap">{h}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -224,6 +248,7 @@ function PartnersTab({ o }: { o: Overview }) {
                 <td className="px-5 py-3 font-mono text-slate-700">{p.code}</td>
                 <td className="px-5 py-3 text-slate-600 whitespace-nowrap">{day(p.joined)}</td>
                 <td className="px-5 py-3">{levelName(p.stats.level)}</td>
+                <td className="px-5 py-3">{p.clicks ? <><span className="font-semibold text-slate-900">{p.clicks.total}</span><span className="block text-xs text-slate-500">{p.clicks.last30} in 30 days</span></> : "—"}</td>
                 <td className="px-5 py-3"><span className="font-bold text-slate-900">{p.signups}</span><span className="block text-xs text-slate-500">{p.stats.leads} clients · {p.stats.recruited || 0} partners</span></td>
                 <td className="px-5 py-3">{p.stats.paidClients}</td>
                 <td className="px-5 py-3">{money(p.stats.pending)}</td>
@@ -232,7 +257,7 @@ function PartnersTab({ o }: { o: Overview }) {
                 <td className="px-5 py-3">{p.taskUrl && <a href={p.taskUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.name} in ClickUp`} className="text-slate-500 hover:text-primary"><ExternalLink className="w-4 h-4" /></a>}</td>
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={10} className="px-5 py-8 text-center text-slate-600">No partners match.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={11} className="px-5 py-8 text-center text-slate-600">No partners match.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -250,8 +275,8 @@ function ReferralsTab({ o, demo, onChange }: { o: Overview; demo: boolean; onCha
   };
   const exportCsv = () =>
     downloadCsv("ego-partner-referrals.csv", [
-      ["Date", "Partner", "Partner code", "Client", "Client email", "Service", "Package", "Deal", "Commission", "Status"],
-      ...rows.map((r) => [r.date.slice(0, 10), r.partnerName, r.partnerCode, r.client, r.clientEmail, r.service, r.pkg, r.value, r.commission, r.status]),
+      ["Date", "Partner", "Partner code", "Client", "Client email", "Country", "Service", "Package", "Deal", "Commission", "Status"],
+      ...rows.map((r) => [r.date.slice(0, 10), r.partnerName, r.partnerCode, r.client, r.clientEmail, r.country ?? null, r.service, r.pkg, r.value, r.commission, r.status]),
     ]);
   return (
     <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
@@ -273,7 +298,7 @@ function ReferralsTab({ o, demo, onChange }: { o: Overview; demo: boolean; onCha
               <tr key={r.id} className="border-b border-slate-100 last:border-0 align-top">
                 <td className="px-5 py-3 text-slate-600 whitespace-nowrap">{day(r.date)}</td>
                 <td className="px-5 py-3"><span className="block font-medium text-slate-900">{r.partnerName}</span><span className="text-xs font-mono text-slate-500">{r.partnerCode}</span></td>
-                <td className="px-5 py-3"><span className="block font-medium text-slate-900">{r.client}</span>{r.clientEmail && <span className="text-xs text-slate-500">{r.clientEmail}</span>}</td>
+                <td className="px-5 py-3"><span className="block font-medium text-slate-900">{r.client}</span>{r.clientEmail && <span className="block text-xs text-slate-500">{r.clientEmail}</span>}{r.country && <span className="block text-xs text-slate-500">{r.country}</span>}</td>
                 <td className="px-5 py-3 text-slate-700">{r.service}<span className="block text-slate-500">{r.pkg}</span></td>
                 <td className="px-5 py-3 text-slate-700">{r.value === null ? "Being quoted" : `${money(r.value)}${r.recurring ? "/mo" : ""}`}</td>
                 <td className={cn("px-5 py-3 font-semibold", r.status === "Lost" ? "text-slate-400 line-through" : "text-slate-900")}>{r.commission === null ? <span className="font-normal text-slate-500">Once priced</span> : money(r.commission)}</td>
@@ -305,6 +330,80 @@ function ReferralsTab({ o, demo, onChange }: { o: Overview; demo: boolean; onCha
         </table>
       </div>
       <p className="px-5 py-4 text-xs text-slate-500 border-t border-slate-100">"Approve" counts commission as ready to pay before the 30-day refund window ends. "Mark paid" records that you've sent it; the partner sees it as Paid out. Both update the task's tags in ClickUp.</p>
+    </div>
+  );
+}
+
+function ApplicationsTab({ o, demo, onDecide }: { o: Overview; demo: boolean; onDecide: (id: string, decision: "approve" | "decline", reason: string) => Promise<string | null> }) {
+  const [show, setShow] = useState<"pending" | "declined">("pending");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [declining, setDeclining] = useState<string | null>(null);
+  const [reason, setReason] = useState("");
+  const [msg, setMsg] = useState<{ id: string; text: string; ok: boolean } | null>(null);
+  const apps = (o.applications || []).filter((a) => a.status === show);
+  const counts = { pending: (o.applications || []).filter((a) => a.status === "pending").length, declined: (o.applications || []).filter((a) => a.status === "declined").length };
+
+  const decide = async (id: string, decision: "approve" | "decline") => {
+    setBusy(id + decision);
+    const err = await onDecide(id, decision, decision === "decline" ? reason : "");
+    setBusy(null);
+    setMsg({ id, ok: !err, text: err || (decision === "approve" ? "Approved: the welcome pack and dashboard link are on their way." : "Declined: we've emailed them politely.") });
+    if (!err) { setDeclining(null); setReason(""); }
+  };
+
+  return (
+    <div className="grid gap-5">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter applications">
+        {(["pending", "declined"] as const).map((s) => (
+          <button key={s} onClick={() => setShow(s)} className={cn("rounded-full px-4 py-1.5 text-sm font-medium border", show === s ? "bg-primary text-white border-primary" : "border-slate-200 text-slate-700 hover:bg-slate-50")}>
+            {s === "pending" ? "Waiting for review" : "Declined"} ({counts[s]})
+          </button>
+        ))}
+      </div>
+      {msg && <p className={cn("rounded-xl p-3 text-sm", msg.ok ? "bg-green-50 text-green-900 border border-green-200" : "bg-red-50 text-red-800 border border-red-200")} role="status">{msg.text}</p>}
+      {apps.length === 0 && (
+        <p className="rounded-2xl bg-white border border-slate-200 p-8 text-center text-slate-600">{show === "pending" ? "No applications waiting. New ones appear here and in Slack." : "No declined applications."}</p>
+      )}
+      {apps.map((a) => (
+        <div key={a.id} className="rounded-2xl bg-white border border-slate-200 p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-lg font-bold text-slate-900">{a.name}{a.company ? <span className="font-normal text-slate-500"> · {a.company}</span> : null}</p>
+              <p className="text-sm text-slate-500">{a.email && <a href={`mailto:${a.email}`} className="text-primary">{a.email}</a>} · applied {day(a.date)}{a.recruitedBy ? ` · referred by ${a.recruitedBy}` : ""}</p>
+            </div>
+            {a.taskUrl && <a href={a.taskUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-primary"><ExternalLink className="w-4 h-4" /> ClickUp</a>}
+          </div>
+          <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-3 mt-4 text-sm">
+            <div><dt className="text-slate-500">Audience</dt><dd className="text-slate-900">{a.audience || "Not given"}</dd></div>
+            <div><dt className="text-slate-500">Website / profile</dt><dd className="text-slate-900 break-all">{a.site || "Not given"}</dd></div>
+            <div><dt className="text-slate-500">Services to promote</dt><dd className="text-slate-900">{a.services || "Not given"}</dd></div>
+            <div className="sm:col-span-2"><dt className="text-slate-500">How they'll promote</dt><dd className="text-slate-900 whitespace-pre-line">{a.plan || "Not given"}</dd></div>
+          </dl>
+          {a.status === "pending" && (
+            declining === a.id ? (
+              <div className="mt-5 grid gap-3">
+                <label className="text-sm font-medium text-slate-900" htmlFor={`r-${a.id}`}>Reason to include in the email <span className="font-normal text-slate-500">(optional)</span></label>
+                <textarea id={`r-${a.id}`} value={reason} onChange={(e) => setReason(e.target.value)} rows={3} placeholder="For example: we're focusing on partners who work with businesses in the US and the Gulf for now." className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
+                <div className="flex gap-2">
+                  <button disabled={demo || !!busy} onClick={() => decide(a.id, "decline")} className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 text-white px-4 h-10 text-sm font-semibold hover:bg-red-700 disabled:opacity-50">{busy === a.id + "decline" ? <Loader2 className="w-4 h-4 animate-spin" /> : <X className="w-4 h-4" />} Send decline email</button>
+                  <button onClick={() => { setDeclining(null); setReason(""); }} className="rounded-xl px-4 h-10 text-sm text-slate-600 hover:text-slate-900">Cancel</button>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button disabled={demo || !!busy} onClick={() => decide(a.id, "approve")} className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 text-white px-4 h-10 text-sm font-semibold hover:bg-green-700 disabled:opacity-50">{busy === a.id + "approve" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Approve & send welcome pack</button>
+                <button disabled={!!busy} onClick={() => setDeclining(a.id)} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 h-10 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"><X className="w-4 h-4" /> Decline</button>
+              </div>
+            )
+          )}
+          {a.status === "declined" && (
+            <div className="mt-5">
+              <button disabled={demo || !!busy} onClick={() => decide(a.id, "approve")} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 h-10 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">{busy === a.id + "approve" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Approve after all</button>
+            </div>
+          )}
+        </div>
+      ))}
+      <p className="text-xs text-slate-500">Approving tags the application "affiliate-partner" in ClickUp and emails the welcome pack, dashboard sign-in and PDFs from affiliates@. Declining sends a polite email; they can apply again later.</p>
     </div>
   );
 }
@@ -368,6 +467,7 @@ function SignIn({ notice }: { notice?: string }) {
 
 const TABS = [
   { id: "overview", label: "Overview", icon: BarChart3 },
+  { id: "applications", label: "Applications", icon: ClipboardCheck },
   { id: "partners", label: "Partners", icon: Users },
   { id: "referrals", label: "Referrals & commission", icon: Wallet },
   { id: "signups", label: "Sign-ups", icon: UserPlus },
@@ -409,6 +509,12 @@ export default function AffiliateAdmin() {
     if (status === 200) await load();
   };
 
+  const decideApplication = async (taskId: string, decision: "approve" | "decline", reason: string) => {
+    const { status, data } = await api("admin-application", { method: "POST", body: JSON.stringify({ taskId, decision, reason }) }).catch(() => ({ status: 0, data: {} as Record<string, unknown> }));
+    if (status === 200) { await load(); return null; }
+    return (data as { error?: string }).error || "Something went wrong. Please try again.";
+  };
+
   const signOut = async () => {
     await api("admin-logout", { method: "POST" }).catch(() => null);
     setView({ kind: "signedOut" });
@@ -442,6 +548,7 @@ export default function AffiliateAdmin() {
                   <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
                     className={cn("inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold whitespace-nowrap border-b-2 -mb-px", tab === t.id ? "border-primary text-primary" : "border-transparent text-slate-600 hover:text-slate-900")}>
                     <t.icon className="w-4 h-4" /> {t.label}
+                    {t.id === "applications" && !!view.o.totals.applicationsPending && <span className="ml-1 rounded-full bg-red-500 text-white text-xs font-bold px-2 py-0.5">{view.o.totals.applicationsPending}</span>}
                   </button>
                 ))}
               </div>
@@ -449,6 +556,7 @@ export default function AffiliateAdmin() {
               {tab === "partners" && <PartnersTab o={view.o} />}
               {tab === "referrals" && <ReferralsTab o={view.o} demo={view.demo} onChange={changeCommission} />}
               {tab === "signups" && <SignupsTab o={view.o} />}
+              {tab === "applications" && <ApplicationsTab o={view.o} demo={view.demo} onDecide={decideApplication} />}
             </>
           )}
         </div>

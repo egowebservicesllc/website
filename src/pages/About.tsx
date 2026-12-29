@@ -1,4 +1,5 @@
 import { Seo } from "@/components/Seo";
+import { FounderSection } from "@/components/FounderSection";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -90,6 +91,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <FounderSection />
 
       {/* Stats Section */}
       <section className="py-24 bg-primary text-white relative overflow-hidden">
