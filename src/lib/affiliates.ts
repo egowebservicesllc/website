@@ -105,6 +105,7 @@ export const LINK_TARGETS = [
 ];
 
 export const RULES = [
+  "Every application is reviewed by our partner team within 2 business days. We may decline applications that aren't a good fit.",
   `Your link is remembered for ${COOKIE_DAYS} days. If the client buys within that time, the referral is yours.`,
   "The first partner whose link the client used gets the referral.",
   `Commission is approved once the client has paid and the ${REFUND_WINDOW_DAYS}-day refund window has passed.`,
@@ -131,6 +132,18 @@ export interface Referral {
   /** Commission in dollars; null until the deal has a price. */
   commission: number | null;
   status: ReferralStatus;
+  /** Country the client gave on the form, if any. */
+  country?: string | null;
+}
+
+/** Visits through a partner's links (counts only; no IP addresses are stored). */
+export interface ClickStats {
+  total: number;
+  last30: number;
+  days: { d: string; n: number }[];
+  countries: [string, number][];
+  sources: [string, number][];
+  pages: [string, number][];
 }
 
 export interface PartnerStats {
