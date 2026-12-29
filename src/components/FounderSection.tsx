@@ -28,7 +28,7 @@ const TRACKS = [
   {
     icon: Palette,
     title: "Brand & design",
-    who: "Senior designers",
+    who: "Expert designers",
     desc: "Logos, brand identities and UI/UX design that carry through to every page and screen.",
     creds: ["Brand identity", "UI/UX design", "Design systems"],
   },
@@ -51,7 +51,7 @@ export function FounderSection() {
             <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">Specialists, not generalists</p>
             <h2 className="text-3xl md:text-4xl font-bold mt-3">Talk to the expert, not a salesperson.</h2>
             <p className="text-lg text-slate-300 mt-5 leading-relaxed">
-              Every project is led by a senior specialist from the right track: your first call is with someone who does the work, and every cloud design is reviewed by a certified architect before it's built.
+              Every project is led by an expert from the right track: your first call is with someone who does the work, and every cloud design is reviewed by a certified architect before it's built.
             </p>
           </div>
           <div className="grid grid-cols-3 gap-4 text-center">

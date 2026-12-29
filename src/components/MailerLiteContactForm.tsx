@@ -928,7 +928,7 @@ export const MailerLiteContactForm: React.FC<{ defaultService?: ServiceId }> = (
             <div className="ml-form-successBody row-success" style={{ display: 'none' }}>
               <div className="ml-form-successContent">
                 <h4>Request received</h4>
-                <p>Thanks! Our senior team will review your request and reply within {BUSINESS.responseTime}.</p>
+                <p>Thanks! Our expert team will review your request and reply within {BUSINESS.responseTime}.</p>
                 <div style={{ marginTop: 16 }} className="text-green-700">
                   <Link href="/contact#book-a-call" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4">
                     <CalendarDays className="w-4 h-4" /> Want to talk sooner? Book a call
